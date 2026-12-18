@@ -1,0 +1,140 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to the Community Recipe Sharing Platform to share and manage your favourite recipes.">
+    <title>Login | Community Recipe Sharing</title>
+
+    <link rel="stylesheet" href="{% static 'recipes/style.css' %}">
+</head>
+
+<body class="login-page">
+
+    <header class="login-header">
+
+        <nav class="login-navigation" aria-label="Main navigation">
+
+            <a href="{% url 'home' %}" class="login-brand">
+                Community Recipes
+            </a>
+
+            <a href="{% url 'home' %}" class="login-home-link">
+                Home
+            </a>
+
+        </nav>
+
+        <div class="login-hero">
+
+            <p class="login-tagline">
+                COOK · SHARE · CONNECT
+            </p>
+
+            <h1>Welcome Back</h1>
+
+            <p>
+                Log in to share your favourite recipes
+                and connect with our cooking community.
+            </p>
+
+        </div>
+
+    </header>
+
+    <main class="login-container">
+
+        <a href="{% url 'home' %}" class="login-back-link">
+            &larr; Back to Homepage
+        </a>
+
+        <section class="login-card" aria-labelledby="login-heading">
+
+            <h2 id="login-heading">
+                Login to Your Account
+            </h2>
+
+            <p class="login-introduction">
+                Enter your username and password to continue.
+            </p>
+
+            <p class="login-required-note">
+                All fields are required.
+            </p>
+
+            <form method="post" class="professional-login-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="login-error-message" role="alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <div class="login-form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            <span aria-hidden="true">*</span>
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="login-field-errors" role="alert">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <button type="submit" class="login-submit-button">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="login-support">
+
+                <p>
+                    Discover new recipes, share your cooking
+                    ideas and become part of our community.
+                </p>
+
+                <a href="{% url 'home' %}" class="login-cancel-button">
+                    Back to Homepage
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 Community Recipe Sharing Platform
+        </p>
+
+        <p>
+            Cook together. Share together. Grow together.
+        </p>
+
+        <p>Developed by Chhatra Baral</p>
+
+    </footer>
+
+</body>
+</html>

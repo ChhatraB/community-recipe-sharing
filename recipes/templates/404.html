@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Community Recipe Sharing</title>
+    <link rel="stylesheet" href="{% static 'recipes/style.css' %}">
+</head>
+
+<body class="error-page">
+
+    <header class="error-header">
+        <nav class="error-navigation" aria-label="Main navigation">
+            <a href="{% url 'home' %}" class="error-brand">
+                Community Recipes
+            </a>
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+        </nav>
+    </header>
+
+    <main class="error-main">
+
+        <section class="error-card" aria-labelledby="error-title">
+
+            <p class="error-code">404</p>
+
+            <p class="error-tagline">
+                COOK · SHARE · CONNECT
+            </p>
+
+            <h1 id="error-title">
+                Oops! Something is missing.
+            </h1>
+
+            <p class="error-description">
+                The page or recipe you are looking for
+                may have been removed, moved or no longer exists.
+            </p>
+
+            <p>
+                There are still plenty of delicious recipes
+                waiting to be discovered in our community.
+            </p>
+
+            <div class="error-actions">
+
+                <a href="{% url 'home' %}" class="error-home-button">
+                    Back to Homepage
+                </a>
+
+         <a href="{% url 'home' %}#latest-recipes" class="error-explore-button">
+                    Explore Recipes
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 Community Recipe Sharing Platform
+        </p>
+
+        <p>
+            Cook together. Share together. Grow together.
+        </p>
+
+        <p>Developed by Chhatra Baral</p>
+
+    </footer>
+
+</body>
+</html>

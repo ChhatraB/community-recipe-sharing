@@ -1,0 +1,143 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Confirm recipe deletion on the Community Recipe Sharing Platform.">
+
+    <title>Delete Recipe | Community Recipes</title>
+
+    <link rel="stylesheet"
+          href="{% static 'recipes/style.css' %}">
+</head>
+
+<body class="delete-recipe-page">
+
+    <header class="delete-page-header">
+
+        <nav class="delete-navigation"
+             aria-label="Main navigation">
+
+            <a href="{% url 'home' %}"
+               class="delete-brand">
+                Community Recipes
+            </a>
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+        </nav>
+
+        <div class="delete-hero">
+
+            <p>COOK · SHARE · CONNECT</p>
+
+            <h1>Delete Recipe</h1>
+
+            <p>
+                Please review your decision before continuing.
+            </p>
+
+        </div>
+
+    </header>
+
+    <main class="delete-page-main">
+
+        <a href="{% url 'recipe_detail' recipe.pk %}"
+           class="delete-back-link">
+            &larr; Back to recipe
+        </a>
+
+        <article class="delete-confirmation-card"
+                 aria-labelledby="delete-heading">
+
+            <div class="delete-warning-icon"
+                 aria-hidden="true">
+                !
+            </div>
+
+            <h2 id="delete-heading">
+                Confirm Deletion
+            </h2>
+
+            <p>
+                Are you sure you want to delete the following recipe?
+            </p>
+
+            <div class="delete-recipe-summary">
+
+                <h3>{{ recipe.title }}</h3>
+
+                <p>
+                    Category: {{ recipe.category }}
+                </p>
+
+                <p>
+                    Cooking time: {{ recipe.cooking_time }} minutes
+                </p>
+
+                <p>
+                    Servings: {{ recipe.servings }}
+                </p>
+
+            </div>
+
+            <div class="delete-warning-message">
+
+                <h3>Permanent deletion</h3>
+
+                <p>
+                    This action cannot be undone.
+                    Your recipe will be permanently removed
+                    from the community platform.
+                </p>
+
+            </div>
+
+            <form method="POST"
+                  class="delete-confirmation-form">
+
+                {% csrf_token %}
+
+                <div class="delete-form-actions">
+
+                    <a href="{% url 'recipe_detail' recipe.pk %}"
+                       class="delete-cancel-button">
+                        Cancel and Return to Recipe
+                    </a>
+
+                    <button type="submit"
+                            class="delete-danger-button">
+                        Yes, Delete Recipe
+                    </button>
+
+                </div>
+
+            </form>
+
+        </article>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 Community Recipe Sharing Platform
+        </p>
+
+        <p>
+            Cook together. Share together. Grow together.
+        </p>
+
+        <p>Developed by Chhatra Baral</p>
+
+    </footer>
+
+</body>
+</html>

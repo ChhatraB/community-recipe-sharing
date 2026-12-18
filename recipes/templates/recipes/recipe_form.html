@@ -1,0 +1,188 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if recipe %}
+            Edit Recipe
+        {% else %}
+            Add Recipe
+        {% endif %}
+        | Community Recipes
+    </title>
+
+    <link rel="stylesheet" href="{% static 'recipes/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="site-nav" aria-label="Main navigation">
+
+        <a class="brand" href="{% url 'home' %}">
+            Community Recipes
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            {% if user.is_authenticated %}
+
+                <a class="nav-add" href="{% url 'recipe_create' %}">
+                    + Add New Recipe
+                </a>
+
+                <span class="welcome-text">
+                    Welcome, {{ user.username }}
+                </span>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="logout-button" type="submit">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <header class="recipe-hero">
+
+        <p>COOK · SHARE · CONNECT</p>
+
+        <h1>
+            {% if recipe %}
+                Edit Recipe
+            {% else %}
+                Add a New Recipe
+            {% endif %}
+        </h1>
+
+        <p>
+            {% if recipe %}
+                Update your recipe details and share your improvements.
+            {% else %}
+                Share your favourite recipe with our cooking community.
+            {% endif %}
+        </p>
+
+    </header>
+
+    <main class="recipe-form-container">
+
+        <a class="back-link" href="{% url 'home' %}">
+            &larr; Back to all recipes
+        </a>
+
+        <article class="recipe-form-card">
+
+            <h2>Recipe Details</h2>
+
+            <p class="form-introduction">
+                Complete the fields below to share a clear,
+                helpful and delicious recipe with the community.
+            </p>
+
+            <p class="required-note">
+                Fields marked with an asterisk (*) are required.
+            </p>
+
+            <form method="post" class="professional-recipe-form">
+
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="form-error-summary" role="alert">
+                        Please correct the errors below before saving.
+                    </div>
+                {% endif %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="required-mark">*</span>
+                            {% endif %}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="field-help"
+                                   id="{{ field.auto_id }}_helptext">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {{ field.errors }}
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="form-actions">
+
+                    <button type="submit" class="button-primary">
+                        {% if recipe %}
+                            Save Changes
+                        {% else %}
+                            Save Recipe
+                        {% endif %}
+                    </button>
+
+                    {% if recipe %}
+
+                        <a class="button-cancel"
+                           href="{% url 'recipe_detail' recipe.pk %}">
+                            Cancel
+                        </a>
+
+                    {% else %}
+
+                        <a class="button-cancel"
+                           href="{% url 'home' %}">
+                            Cancel
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </form>
+
+        </article>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 Community Recipe Sharing Platform
+        </p>
+
+        <p>
+            Cook together. Share together. Grow together.
+        </p>
+
+        <p>Developed by Chhatra Baral</p>
+
+    </footer>
+
+</body>
+</html>

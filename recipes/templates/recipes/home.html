@@ -1,0 +1,236 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover, cook and share delicious recipes
+          with our friendly cooking community.">
+
+    <title>Community Recipe Sharing Platform</title>
+
+    <link rel="stylesheet"
+          href="{% static 'recipes/style.css' %}">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+
+        <a class="brand" href="{% url 'home' %}">
+            Community Recipes
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}"
+               aria-current="page">
+                Home
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a class="nav-action"
+                   href="{% url 'recipe_create' %}">
+                    + Add New Recipe
+                </a>
+
+                <span class="welcome-user">
+                    Welcome, {{ user.username }}
+                </span>
+
+                <form class="logout-form"
+                      method="post"
+                      action="{% url 'logout' %}">
+
+                    {% csrf_token %}
+
+                    <button class="logout-button"
+                            type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a class="nav-action"
+                   href="{% url 'login' %}">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <header class="hero">
+
+        <p class="hero-eyebrow">
+            Cook · Share · Connect
+        </p>
+
+        <h1>Good food brings us together.</h1>
+
+        <p class="hero-description">
+            Discover, cook and share delicious recipes
+            with our friendly cooking community.
+        </p>
+
+        <a class="hero-button" href="#latest-recipes">
+            Explore Recipes
+        </a>
+
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <section aria-labelledby="categories-heading">
+
+            <h2 id="categories-heading">
+                Recipe Categories
+            </h2>
+
+            <p class="section-description">
+                Discover the different types of recipes
+                shared by our community.
+            </p>
+
+            <ul class="category-list">
+
+                {% for category in categories %}
+
+                    <li class="category-badge">
+                        {{ category.name }}
+                    </li>
+
+                {% empty %}
+
+                    <li class="empty-state">
+                        No categories available.
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+        <section id="latest-recipes"
+                 aria-labelledby="recipes-heading">
+
+            <h2 id="recipes-heading">
+                Latest Recipes
+            </h2>
+
+            <p class="section-description">
+                Explore delicious ideas shared by
+                our community members.
+            </p>
+
+            <div class="recipe-grid">
+
+                {% for recipe in recipes %}
+
+                    <article class="recipe-card">
+
+                        <span class="recipe-category">
+                            {{ recipe.category.name }}
+                        </span>
+
+                        <h3>
+                            <a href="{% url 'recipe_detail' recipe.pk %}">
+                                {{ recipe.title }}
+                            </a>
+                        </h3>
+
+                        <p class="recipe-description">
+                            {{ recipe.description|truncatewords:25 }}
+                        </p>
+
+                        <div class="recipe-meta">
+
+                            <p>
+                                <strong>Cooking time:</strong>
+                                {{ recipe.cooking_time }} minutes
+                            </p>
+
+                            <p>
+                                <strong>Servings:</strong>
+                                {{ recipe.servings }}
+                            </p>
+
+                        </div>
+
+                        <p class="recipe-author">
+                            Shared by {{ recipe.author.username }}
+                        </p>
+
+                        <a class="recipe-button"
+                           href="{% url 'recipe_detail' recipe.pk %}"
+                           aria-label="View recipe: {{ recipe.title }}">
+                            View Recipe
+                        </a>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="empty-state">
+
+                        <h3>No recipes available yet.</h3>
+
+                        <p>
+                            Be the first to share a delicious
+                            recipe with our community.
+                        </p>
+
+                        {% if user.is_authenticated %}
+
+                            <a href="{% url 'recipe_create' %}">
+                                Add your first recipe
+                            </a>
+
+                        {% else %}
+
+                            <a href="{% url 'login' %}">
+                                Login to share a recipe
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 Community Recipe Sharing Platform
+        </p>
+
+        <p>
+            Cook together. Share together. Grow together.
+        </p>
+
+        <p>Developed by Chhatra Baral</p>
+
+    </footer>
+
+</body>
+</html>
