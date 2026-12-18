@@ -41,7 +41,7 @@ Testing focused on database-driven functionality, authentication, recipe ownersh
 | PT17 | Delete confirmation | Confirmation and permanent deletion warning are displayed | PASS |
 | PT18 | Delete test recipe | Recipe is removed from the homepage | PASS |
 | PT19 | Access deleted recipe URL | Custom 404 page is displayed | PASS |
-| PT20 | Owner updates existing recipe | Updated values are saved and displayed | Pending verification |
+| PT20 | Owner updates existing recipe | Updated values are saved and displayed | PASS |
 
 ## 4. Authentication and Authorisation
 
@@ -92,7 +92,7 @@ These results relate to the recorded local testing environment and are not prese
 
 ## 8. Outstanding Verification
 
-- [ ] Confirm successful owner recipe editing in production.
+- [x] Confirm successful owner recipe editing in production.
 - [ ] Verify anonymous-user access restrictions.
 - [ ] Complete responsive testing across screen sizes.
 - [ ] Complete accessibility and cross-browser checks.
