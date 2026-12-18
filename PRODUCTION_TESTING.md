@@ -42,6 +42,11 @@ Testing focused on database-driven functionality, authentication, recipe ownersh
 | PT18 | Delete test recipe | Recipe is removed from the homepage | PASS |
 | PT19 | Access deleted recipe URL | Custom 404 page is displayed | PASS |
 | PT20 | Owner updates existing recipe | Updated values are saved and displayed | PASS |
+| PT21 | Anonymous homepage access | Homepage loads without authentication | PASS |
+| PT22 | Anonymous recipe viewing | Recipe details visible but management controls hidden | PASS |
+| PT23 | Anonymous recipe creation URL | User redirected to login page | PASS |
+| PT24 | Anonymous recipe editing URL | User redirected to login page | PASS |
+| PT25 | Anonymous recipe deletion URL | User redirected to login page | PASS |
 
 ## 4. Authentication and Authorisation
 
@@ -93,7 +98,7 @@ These results relate to the recorded local testing environment and are not prese
 ## 8. Outstanding Verification
 
 - [x] Confirm successful owner recipe editing in production.
-- [ ] Verify anonymous-user access restrictions.
+- [x] Verify anonymous-user access restrictions.
 - [ ] Complete responsive testing across screen sizes.
 - [ ] Complete accessibility and cross-browser checks.
 - [ ] Verify database persistence following redeployment.
