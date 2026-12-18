@@ -1,0 +1,109 @@
+# Production Deployment and Manual Testing
+
+## 1. Project Information
+
+- **Project:** Community Recipe Sharing Platform
+- **Developer:** Chhatra Baral
+- **Qualification:** Level 5 Diploma in Web Application Development
+- **Unit 3:** Data Centric Development
+- **Awarding Body:** Gateway Qualifications
+- **Hosting Platform:** Render
+- **Testing Date:** 18 December 2026
+- **Live Website:** https://community-recipe-sharing.onrender.com/
+- **Repository:** https://github.com/ChhatraB/community-recipe-sharing
+
+## 2. Testing Purpose
+
+Production testing was undertaken to verify that the deployed application operates correctly outside the local development environment.
+
+Testing focused on database-driven functionality, authentication, recipe ownership, input validation, CRUD operations, defensive design and error handling.
+
+## 3. Production Testing Results
+
+| ID | Test | Expected Result | Result |
+|---|---|---|---|
+| PT01 | Access deployed homepage | Homepage loads successfully | PASS |
+| PT02 | HTTPS access | Website loads over HTTPS | PASS |
+| PT03 | User login | Authenticated navigation is displayed | PASS |
+| PT04 | Recipe categories | Categories are displayed | PASS |
+| PT05 | Read recipe | Recipe details are displayed correctly | PASS |
+| PT06 | Create valid recipe | Recipe is saved and displayed | PASS |
+| PT07 | Owner management controls | Recipe owner sees edit and delete buttons | PASS |
+| PT08 | Non-owner management controls | Edit and delete buttons are hidden | PASS |
+| PT09 | Unauthorised edit URL | Custom 404 page is displayed | PASS |
+| PT10 | Unauthorised delete URL | Custom 404 page is displayed | PASS |
+| PT11 | Empty required field | Browser prevents submission | PASS |
+| PT12 | Zero cooking time | Browser prevents submission | PASS |
+| PT13 | Negative cooking time | Browser prevents submission | PASS |
+| PT14 | Zero servings | Browser prevents submission | PASS |
+| PT15 | Negative servings | Browser prevents submission | PASS |
+| PT16 | Corrected valid values | Recipe is successfully created | PASS |
+| PT17 | Delete confirmation | Confirmation and permanent deletion warning are displayed | PASS |
+| PT18 | Delete test recipe | Recipe is removed from the homepage | PASS |
+| PT19 | Access deleted recipe URL | Custom 404 page is displayed | PASS |
+| PT20 | Owner updates existing recipe | Updated values are saved and displayed | Pending verification |
+
+## 4. Authentication and Authorisation
+
+Testing was performed using separate authenticated accounts to evaluate recipe ownership restrictions.
+
+Recipe owners were presented with management controls, while non-owners were prevented from accessing another user's edit and delete pages through direct URL navigation.
+
+This demonstrates that access restrictions are enforced beyond simply hiding interface controls.
+
+## 5. Input Validation
+
+The production application rejected the following invalid inputs:
+
+- Empty required fields.
+- Zero cooking time.
+- Negative cooking time.
+- Zero servings.
+- Negative servings.
+
+After correcting the invalid values, the recipe was successfully created.
+
+These browser-based tests demonstrate client-side validation and defensive design. Server-side validation is supported separately by the Django automated testing evidence.
+
+## 6. Defensive Design and Error Handling
+
+The application incorporates defensive design through:
+
+- Required form fields.
+- Minimum numerical input values.
+- Recipe ownership restrictions.
+- Deletion confirmation.
+- Permanent deletion warnings.
+- Custom 404 error pages.
+- Navigation options for recovering from errors.
+
+The custom 404 page maintains the application's visual identity and provides users with a route back to the homepage.
+
+## 7. Automated Regression Testing
+
+The previously completed local Django regression test suite recorded:
+
+- Tests executed: 33
+- Successful tests: 33
+- Failures: 0
+- Errors: 0
+
+These results relate to the recorded local testing environment and are not presented as automated production test results.
+
+## 8. Outstanding Verification
+
+- [ ] Confirm successful owner recipe editing in production.
+- [ ] Verify anonymous-user access restrictions.
+- [ ] Complete responsive testing across screen sizes.
+- [ ] Complete accessibility and cross-browser checks.
+- [ ] Verify database persistence following redeployment.
+- [ ] Confirm hosting and database availability throughout the assessment period.
+- [ ] Complete final README and assessment evidence review.
+
+## 9. Evaluation
+
+The observed production testing results demonstrate successful deployment, database-driven recipe creation and retrieval, ownership-based access restrictions, browser input validation, recipe deletion and user-friendly error handling.
+
+The combination of manual production testing and automated local regression testing provides evidence of functional reliability, security awareness and defensive application design.
+
+Outstanding verification tasks will be completed before the final assessment submission.
