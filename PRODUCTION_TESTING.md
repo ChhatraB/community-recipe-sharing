@@ -112,3 +112,56 @@ The observed production testing results demonstrate successful deployment, datab
 The combination of manual production testing and automated local regression testing provides evidence of functional reliability, security awareness and defensive application design.
 
 Outstanding verification tasks will be completed before the final assessment submission.
+
+---
+
+## 10. Lighthouse Performance and Accessibility Testing
+
+**Testing date:** 18 December 2026
+**Browser:** Microsoft Edge
+**Environment:** Live production website
+**Page tested:** Homepage
+**Testing tool:** Lighthouse
+
+### 10.1 Final Lighthouse Results
+
+| Audit Category | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+### 10.2 Issue Identification and Resolution
+
+The initial mobile Lighthouse audit achieved a Best
+Practices score of 96/100 due to a missing favicon
+resource, which generated a browser console 404 error.
+
+To resolve this issue, a branded SVG favicon was
+created and linked across all six application templates.
+
+Django static files were collected successfully, and
+all 33 automated regression tests passed before the
+changes were deployed to Render.
+
+Following deployment, both mobile and desktop
+Lighthouse audits achieved scores of 100/100
+across all four assessment categories.
+
+### 10.3 Critical Evaluation
+
+These results demonstrate strong automated homepage
+performance, accessibility, technical best practices
+and search engine optimisation.
+
+The identification, correction and successful retesting
+of the favicon issue demonstrate an iterative approach
+to quality assurance and professional web development.
+
+Lighthouse results represent the conditions at the
+time of testing and do not guarantee complete
+accessibility compliance across the entire application.
+Manual accessibility and cross-browser verification
+remain necessary.
+
