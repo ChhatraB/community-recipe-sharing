@@ -101,7 +101,7 @@ These results relate to the recorded local testing environment and are not prese
 - [x] Verify anonymous-user access restrictions.
 - [ ] Complete responsive testing across screen sizes.
 - [ ] Complete accessibility and cross-browser checks.
-- [ ] Verify database persistence following redeployment.
+- [x] Verify database persistence following redeployment.
 - [ ] Confirm hosting and database availability throughout the assessment period.
 - [ ] Complete final README and assessment evidence review.
 
@@ -165,3 +165,34 @@ accessibility compliance across the entire application.
 Manual accessibility and cross-browser verification
 remain necessary.
 
+---
+
+## 11. Database Persistence Verification
+
+**Testing date:** 18 December 2026
+**Environment:** Render production deployment
+**Database:** PostgreSQL
+**Recipe tested:** Fresh Fruit Salad (ID: 2)
+**Result:** PASS
+
+Following the redeployment of the application,
+the existing Fresh Fruit Salad recipe was
+successfully retrieved from the production database.
+
+All displayed recipe fields remained available,
+including the previously updated description,
+ingredients, cooking instructions, category,
+cooking time, servings and author information.
+
+The authenticated recipe owner also retained
+access to the recipe management controls.
+
+This test demonstrates successful data persistence
+for the existing recipe across an application
+redeployment.
+
+Long-term database availability remains subject
+to the hosting provider's service limitations
+and requires separate verification.
+
+---
