@@ -472,3 +472,87 @@ testing remain separate assessment activities.
 
 **Google Chrome testing result: PASS**
 
+---
+
+### 13.5 Mozilla Firefox Compatibility Testing
+
+**Testing date:** 20 December 2026
+
+**Browser:** Mozilla Firefox
+
+**Operating system:** Windows 11
+
+**Environment:** Render production deployment
+
+**Live website:**
+https://community-recipe-sharing.onrender.com/
+
+#### Testing Objective
+
+The objective was to verify that the application
+maintains consistent visual presentation, navigation,
+authentication behaviour and user interface design
+when accessed through Mozilla Firefox.
+
+Firefox uses the Gecko browser engine, providing
+additional compatibility evidence beyond the
+Chromium-based Google Chrome and Microsoft Edge.
+
+#### 13.5.1 Manual Testing Results
+
+| Test ID | Testing scenario | Observed result | Status |
+| --- | --- | --- | --- |
+| FF01 | Public homepage | Homepage, categories and recipe cards displayed correctly | PASS |
+| FF02 | Public recipe details | Recipe information, ingredients and instructions displayed correctly | PASS |
+| FF03 | Login page | Login form, labels and buttons displayed correctly | PASS |
+| FF04 | Authenticated homepage | Successful login and authenticated navigation displayed | PASS |
+| FF05 | Owner recipe management | Edit and Delete Recipe controls displayed for the recipe owner | PASS |
+| FF06 | Add Recipe form | Required fields, labels and action buttons displayed correctly | PASS |
+| FF07 | Edit Recipe form | Existing recipe information populated correctly | PASS |
+| FF08 | Delete confirmation page | Recipe details, permanent deletion warning and confirmation controls displayed correctly | PASS |
+| FF09 | Custom 404 error page | Branded error page and recovery navigation displayed correctly | PASS |
+
+#### 13.5.2 Testing Summary
+
+- Total testing scenarios: 9
+- Passed: 9
+- Failed: 0
+- Pass rate: 100%
+
+No visible layout or rendering defects were
+identified within the inspected scenarios.
+
+#### 13.5.3 Defensive Design and User Experience
+
+The delete confirmation page displayed a clear
+permanent deletion warning and separate cancellation
+and confirmation controls.
+
+The custom 404 page provided a user-friendly
+explanation and visible navigation options.
+
+These features support error prevention,
+user control and recovery from navigation errors.
+
+Actual deletion was deliberately avoided during
+this browser compatibility inspection to preserve
+the existing production recipe.
+
+#### 13.5.4 Critical Evaluation
+
+The Firefox testing results provide additional
+evidence of cross-browser visual compatibility
+and consistent user experience.
+
+Testing across Chromium and Gecko browser engines
+reduces reliance on a single browser implementation.
+
+However, these results are limited to the scenarios
+inspected and do not establish exhaustive functional
+compatibility or full accessibility compliance.
+
+Form submission, deletion execution and the HTTP
+response status of the custom 404 page were not
+independently verified during this inspection.
+
+**Mozilla Firefox testing result: PASS**
