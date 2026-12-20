@@ -100,7 +100,7 @@ These results relate to the recorded local testing environment and are not prese
 
 - [x] Confirm successful owner recipe editing in production.
 - [x] Verify anonymous-user access restrictions.
-- [ ] Complete responsive testing across screen sizes.
+- [x] Complete responsive testing across screen sizes.
 - [ ] Complete accessibility and cross-browser checks.
 - [x] Verify database persistence following redeployment.
 - [ ] Confirm hosting and database availability throughout the assessment period.
@@ -343,3 +343,68 @@ success rate: 100%**
 Further desktop, cross-browser and manual
 accessibility verification will provide broader
 confidence in the application's usability.
+
+
+### 12.6 Desktop Responsive Testing
+
+**Testing date:** 20 December 2026
+**Browser:** Microsoft Edge
+**Environment:** Render production deployment
+**Viewport resolution:** 1440 x 900 pixels
+**Testing method:** Browser developer tools and manual visual inspection
+
+| Test ID | Page or Scenario | Result |
+| --- | --- | --- |
+| DT01 | Authenticated homepage | PASS |
+| DT02 | Authenticated recipe detail page | PASS |
+| DT03 | Add New Recipe page | PASS |
+| DT04 | Edit Recipe page | PASS |
+| DT05 | Delete confirmation page | PASS |
+| DT06 | Login page | PASS |
+| DT07 | Anonymous recipe detail page | PASS |
+| DT08 | Custom 404 error page | PASS |
+
+#### Desktop Testing Observations
+
+- Consistent navigation and branding.
+- Appropriate spacing and content alignment.
+- Clearly presented form fields and action buttons.
+- Correct presentation of recipe management controls.
+- Appropriate visibility of anonymous-user controls.
+- Consistent footer presentation.
+- No visible horizontal overflow or overlapping content.
+
+All eight planned desktop scenarios passed manual
+visual inspection.
+
+**Overall desktop visual testing result: PASS**
+
+### 12.7 Final Combined Responsive Testing Summary
+
+| Device Type | Resolution | Passed | Failed |
+| --- | --- | --- | --- |
+| Mobile | 375 x 812 | 8 | 0 |
+| Tablet | 768 x 1024 | 8 | 0 |
+| Desktop | 1440 x 900 | 8 | 0 |
+| **Total** | | **24** | **0** |
+
+**Overall responsive visual testing success rate: 100%**
+
+### 12.8 Critical Evaluation
+
+The application demonstrated consistent responsive
+behaviour across all three selected viewport sizes.
+
+All 24 planned visual testing scenarios passed,
+providing evidence of responsive design, consistent
+presentation and appropriate interface adaptation.
+
+However, browser-based device emulation cannot
+fully reproduce every physical device or browser
+environment.
+
+Cross-browser compatibility and manual accessibility
+testing remain separate verification activities.
+
+**Final planned responsive visual testing result: PASS**
+
