@@ -261,3 +261,85 @@ testing are necessary to provide broader
 confidence in the application's usability.
 
 **Overall mobile visual testing result: PASS**
+### 12.4 Tablet Responsive Testing
+
+**Testing date:** 20 December 2026
+
+**Environment:** Render production deployment
+
+**Browser:** Microsoft Edge
+
+**Testing method:** Developer Tools device emulation
+
+**Viewport resolution:** 768 x 1024 pixels
+
+#### Testing Objective
+
+To evaluate the responsive behaviour, layout
+consistency, content presentation and visibility
+of navigation and interactive controls at a
+representative tablet screen resolution.
+
+#### Tablet Testing Results
+
+| Test ID | Page or Scenario | Result |
+| --- | --- | --- |
+| RT09 | Public homepage | PASS |
+| RT10 | Public recipe detail page | PASS |
+| RT11 | Login page | PASS |
+| RT12 | Authenticated homepage | PASS |
+| RT13 | Add Recipe page | PASS |
+| RT14 | Edit Recipe page | PASS |
+| RT15 | Delete confirmation page | PASS |
+| RT16 | Custom 404 page | PASS |
+
+#### Observations
+
+- Navigation remained visible and appropriately arranged.
+- Recipe categories adapted to the available screen width.
+- Recipe cards and content sections remained organised.
+- Form fields fitted within their containers.
+- Existing recipe information displayed correctly.
+- Action buttons remained visible and distinguishable.
+- The permanent deletion warning displayed correctly.
+- The custom 404 page provided clear recovery options.
+- Footer styling remained consistent.
+- No visible horizontal overflow was identified.
+
+#### Critical Evaluation
+
+All eight tablet page scenarios passed visual
+inspection without identifiable layout defects.
+
+The application demonstrated consistent visual
+hierarchy, responsive content presentation and
+appropriate defensive design across the tested
+tablet viewport.
+
+These results complement the previously completed
+mobile responsive testing.
+
+However, browser-based emulation does not fully
+replicate physical tablet devices. Visual inspection
+also does not establish complete functional or
+accessibility compliance.
+
+Actual recipe deletion was intentionally avoided
+during this responsive testing exercise.
+
+**Overall tablet visual testing result: PASS**
+
+### 12.5 Combined Responsive Testing Summary
+
+| Device Type | Resolution | Passed | Failed |
+| --- | --- | --- | --- |
+| Mobile | 375 x 812 | 8 | 0 |
+| Tablet | 768 x 1024 | 8 | 0 |
+| **Total** | | **16** | **0** |
+
+**Overall mobile and tablet visual testing
+success rate: 100%**
+
+Further desktop, cross-browser and manual
+accessibility verification will provide broader
+confidence in the application's usability.
