@@ -97,6 +97,7 @@ These results relate to the recorded local testing environment and are not prese
 
 ## 8. Outstanding Verification
 
+
 - [x] Confirm successful owner recipe editing in production.
 - [x] Verify anonymous-user access restrictions.
 - [ ] Complete responsive testing across screen sizes.
@@ -196,3 +197,67 @@ to the hosting provider's service limitations
 and requires separate verification.
 
 ---
+
+## 12. Responsive Design Testing
+
+**Testing date:** 20 December 2026
+**Environment:** Render production deployment
+**Browser:** Microsoft Edge
+**Testing tool:** Edge Developer Tools
+**Mobile viewport:** 375 x 812 pixels
+**Testing method:** Manual visual inspection
+
+### 12.1 Mobile Responsive Testing Results
+
+| Page | Expected Result | Result |
+|---|---|---|
+| Authenticated Homepage | Navigation and recipe content fit the viewport | PASS |
+| Recipe Details | Recipe information and management controls display correctly | PASS |
+| Edit Recipe | Form fields and action buttons fit the viewport | PASS |
+| Add New Recipe | Input fields and submission controls display correctly | PASS |
+| Delete Confirmation | Warning message and confirmation buttons remain visible | PASS |
+| Anonymous Homepage | Public content and login navigation display correctly | PASS |
+| Login Page | Authentication fields and buttons fit the viewport | PASS |
+| Custom 404 Page | Error message, recovery buttons and footer display correctly | PASS |
+
+### 12.2 Responsive Design Observations
+
+The application successfully adapted its layout
+to the tested mobile viewport.
+
+Navigation elements, recipe cards, form fields
+and action buttons remained within the visible
+screen boundaries.
+
+Content was arranged vertically where appropriate,
+supporting readability and mobile usability.
+
+No visible horizontal overflow, overlapping
+content or significant layout defects were
+identified during the documented inspections.
+
+The custom 404 page maintained consistent branding
+and displayed clear recovery options.
+
+### 12.3 Critical Evaluation
+
+The responsive design results demonstrate that
+the application provides a consistent visual
+experience across the tested mobile pages.
+
+Responsive layouts support usability by reducing
+unnecessary horizontal scrolling and maintaining
+clear content hierarchy.
+
+All eight documented mobile page scenarios
+passed visual inspection.
+
+However, browser-based device emulation does not
+fully reproduce every physical device or browser
+environment.
+
+Additional cross-browser and manual accessibility
+testing are necessary to provide broader
+confidence in the application's usability.
+
+**Overall mobile visual testing result: PASS**
