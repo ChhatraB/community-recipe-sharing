@@ -408,3 +408,67 @@ testing remain separate verification activities.
 
 **Final planned responsive visual testing result: PASS**
 
+
+---
+
+## 13. Cross-Browser Compatibility Testing
+
+### 13.1 Google Chrome Testing
+
+**Testing date:** 20 December 2026
+**Operating system:** Windows 11
+**Browser:** Google Chrome
+**Environment:** Live production website
+**Device:** HP laptop
+
+### 13.2 Test Results
+
+| Test | Expected Result | Status |
+| --- | --- | --- |
+| Anonymous homepage | Correct layout and public navigation | PASS |
+| Anonymous recipe detail | Recipe information displayed correctly | PASS |
+| Login page | Login form displayed correctly | PASS |
+| Authenticated homepage | User navigation displayed correctly | PASS |
+| Authenticated recipe detail | Recipe and owner controls displayed | PASS |
+| Add New Recipe page | Form fields and buttons displayed correctly | PASS |
+| Edit Recipe page | Existing recipe data populated correctly | PASS |
+| Delete confirmation page | Recipe summary and warning displayed | PASS |
+| Safe deletion cancellation | Returned to recipe without deleting data | PASS |
+
+**Total checks:** 9
+
+**Passed:** 9
+
+**Failed:** 0
+
+### 13.3 Observations
+
+The application displayed consistently throughout
+the tested pages in Google Chrome.
+
+Navigation, typography, form layouts, recipe cards,
+buttons and footer presentation remained consistent.
+
+No visible horizontal overflow, overlapping content
+or significant layout defects were observed during
+the tested scenarios.
+
+The deletion cancellation test confirmed that users
+could safely return to the recipe detail page
+without permanently removing their data.
+
+### 13.4 Critical Evaluation
+
+The results provide evidence of visual compatibility,
+consistent user experience and defensive design
+within Google Chrome.
+
+However, these checks do not constitute exhaustive
+functional or accessibility testing across every
+browser and operating system.
+
+Further browser verification and manual accessibility
+testing remain separate assessment activities.
+
+**Google Chrome testing result: PASS**
+
