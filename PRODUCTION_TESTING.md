@@ -556,3 +556,61 @@ response status of the custom 404 page were not
 independently verified during this inspection.
 
 **Mozilla Firefox testing result: PASS**
+
+---
+
+## 14. Manual Accessibility and Keyboard Navigation Testing
+
+### 14.1 Testing Objective
+
+Manual accessibility testing was undertaken to evaluate keyboard navigation, focus visibility, content readability, form accessibility and user control.
+
+The objective was to complement the automated Lighthouse accessibility results with practical user interaction testing.
+
+### 14.2 Manual Testing Results
+
+| Test ID | Testing Scenario | Observed Result | Status |
+| --- | --- | --- | --- |
+| AT01 | Keyboard navigation | Interactive elements were accessible using keyboard navigation | PASS |
+| AT02 | Focus visibility | Selected interactive elements displayed visible focus indicators | PASS |
+| AT03 | Skip to main content | Skip navigation control was accessible | PASS |
+| AT04 | Homepage navigation | Homepage navigation operated successfully | PASS |
+| AT05 | Recipe navigation | Fresh Fruit Salad recipe was accessible through keyboard interaction | PASS |
+| AT06 | Login interaction | Authentication form could be accessed and completed | PASS |
+| AT07 | Add Recipe navigation | Authenticated user could access the recipe creation form | PASS |
+| AT08 | Cancellation and recovery | Tested cancellation controls returned users to the appropriate page | PASS |
+| AT09 | Content readability | Inspected text and interface elements remained readable | PASS |
+
+### 14.3 Accessibility and Inclusive Design
+
+The application incorporates accessibility and usability considerations through:
+
+- Visible keyboard focus indicators.
+- Skip-to-content navigation.
+- Clear navigation controls.
+- Readable content presentation.
+- Labelled form controls.
+- Consistent visual hierarchy.
+- Responsive page layouts.
+- Clear cancellation and error recovery options.
+
+These features support users who rely on keyboard interaction and contribute to a more inclusive user experience.
+
+### 14.4 Testing Summary
+
+- Documented testing scenarios: 9
+- Passed: 9
+- Failed: 0
+- Pass rate: 100%
+
+### 14.5 Critical Evaluation
+
+The manual testing results provide evidence of keyboard accessibility, visible focus, readable content and consistent navigation within the inspected scenarios.
+
+These findings complement the previously recorded Lighthouse accessibility scores of 100/100 for the mobile and desktop homepage.
+
+However, successful manual and automated accessibility checks do not establish complete WCAG compliance.
+
+Further verification using screen readers, formal colour contrast measurement and additional assistive technologies would provide broader evidence of accessibility.
+
+**Overall documented manual accessibility testing result: PASS**
