@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Recipe, Category
 from .forms import RecipeForm
 
+
 def home(request):
     recipes = Recipe.objects.all()
     categories = Category.objects.all()
@@ -25,6 +26,7 @@ def recipe_detail(request, pk):
 
     return render(request, 'recipes/recipe_detail.html', context)
 
+
 @login_required
 def recipe_create(request):
     if request.method == 'POST':
@@ -41,7 +43,6 @@ def recipe_create(request):
     return render(request, 'recipes/recipe_form.html', {
         'form': form
     })
-
 
 
 @login_required

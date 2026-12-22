@@ -47,7 +47,6 @@ class RecipeModelTests(TestCase):
         )
 
 
-
 class RecipePageTests(TestCase):
 
     def setUp(self):
@@ -89,7 +88,6 @@ class RecipePageTests(TestCase):
     def test_nonexistent_recipe(self):
         response = self.client.get("/recipe/99999/")
         self.assertEqual(response.status_code, 404)
-
 
 
 class RecipeCRUDTests(TestCase):
@@ -175,7 +173,6 @@ class RecipeCRUDTests(TestCase):
         )
 
 
-
 class RecipeAuthenticationTests(TestCase):
 
     def setUp(self):
@@ -230,7 +227,6 @@ class RecipeAuthenticationTests(TestCase):
         self.client.force_login(self.user)
         response = self.client.get("/recipe/add/")
         self.assertEqual(response.status_code, 200)
-
 
 
 class RecipeSecurityTests(TestCase):
@@ -334,7 +330,6 @@ class RecipeSecurityTests(TestCase):
         self.assertTrue(
             Recipe.objects.filter(pk=self.recipe.pk).exists()
         )
-
 
 
 class RecipeFormValidationTests(TestCase):
