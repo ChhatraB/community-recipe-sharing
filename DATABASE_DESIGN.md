@@ -194,6 +194,9 @@ The relational database architecture provides a structured foundation for the Co
 ---
 
 **Developer:** Chhatra Baral
+
 **Project:** Community Recipe Sharing Platform
+
 **Qualification:** Level 5 Diploma in Web Application Development
+
 **Documentation date:** 22 December 2026
