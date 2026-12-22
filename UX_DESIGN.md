@@ -398,3 +398,103 @@ user control.
 **Qualification:** Level 5 Diploma in Web Application Development
 
 **Documentation date:** 22 December 2026
+
+---
+
+## Appendix A: Implemented Interface Screenshots
+
+The following screenshots were captured from the live
+deployed application on 22 December 2026.
+
+They provide retrospective visual evidence of the
+implemented interface, user journeys, responsive design,
+authentication, CRUD functionality and error prevention.
+
+### A.1 Desktop Homepage
+
+![Desktop homepage](docs/screenshots/01-homepage-desktop.png)
+
+Demonstrates visual hierarchy, consistent navigation,
+branding and recipe discovery.
+
+### A.2 Recipe Details
+
+![Recipe details](docs/screenshots/02-recipe-details.png)
+
+Demonstrates the presentation of recipe information
+retrieved from the relational database.
+
+![Ingredients and instructions](docs/screenshots/02b-recipe-ingredients-instructions.png)
+
+Demonstrates structured and readable recipe content.
+
+### A.3 Authentication
+
+![Login page](docs/screenshots/03-login-page.png)
+
+Demonstrates the login interface used to authenticate
+registered users.
+
+### A.4 Recipe Creation
+
+![Add recipe form](docs/screenshots/04-add-recipe.png)
+
+Demonstrates the interface for creating new recipes.
+
+### A.5 Recipe Editing
+
+![Edit recipe upper section](docs/screenshots/05-edit-recipe.png)
+
+![Edit recipe lower section](docs/screenshots/05b-edit-recipe-lower.png)
+
+Demonstrates the populated editing form and the
+interface for updating existing recipe information.
+
+### A.6 Delete Confirmation
+
+![Delete confirmation](docs/screenshots/06-delete-confirmation.png)
+
+Demonstrates defensive design, user control and
+confirmation before permanent deletion.
+
+### A.7 Mobile Responsive Design
+
+![Mobile homepage](docs/screenshots/07-mobile-homepage.png)
+
+Demonstrates the responsive homepage using browser
+device emulation at a viewport of 375 x 812 pixels.
+
+### A.8 Custom 404 Error Page
+
+![Custom 404 page](docs/screenshots/08-custom-404.png)
+
+Demonstrates user-friendly error handling and
+navigation recovery.
+
+### A.9 Form Validation
+
+![Form validation](docs/screenshots/09-form-validation.png)
+
+Demonstrates client-side validation feedback that
+helps prevent incomplete form submissions.
+
+Server-side validation is evidenced separately
+through the automated Django tests.
+
+### A.10 Evidence Summary
+
+These screenshots complement the documented user
+stories, retrospective wireframes, database design
+and functional testing evidence.
+
+They demonstrate the implemented interface but do
+not independently establish complete functionality,
+security or accessibility compliance.
+
+Further supporting evidence is available in:
+
+- [Production Testing](PRODUCTION_TESTING.md)
+- [Database Design](DATABASE_DESIGN.md)
+- [Python Validation](PYTHON_VALIDATION.md)
+- [CSS Validation](CSS_VALIDATION.md)
+- [Project README](README.md)
