@@ -580,6 +580,22 @@ gunicorn config.wsgi:application
 ```
 
 Gunicorn provides the production WSGI application server for the Django application.
+**Procfile Configuration**
+
+The project includes a root-level `Procfile` containing:
+
+`web: gunicorn config.wsgi:application`
+
+This defines the production web process using Gunicorn
+and Django's WSGI application.
+
+Render uses the equivalent start command configured
+directly in its hosting dashboard.
+
+The Procfile, requirements.txt and Django settings file
+provide explicit and maintainable deployment configuration.
+
+[View Procfile](Procfile)
 
 #### 9.3.5 Production Environment Variables
 
