@@ -1570,3 +1570,21 @@ footer p {
 }
 
 /* END OF PROFESSIONAL 404 ERROR PAGE STYLING */
+
+/* CRUD success notifications */
+.notification-list {
+    margin: 0 0 24px;
+}
+
+.notification {
+    background-color: #e8f5e9;
+    color: #174d32;
+    border: 1px solid #388e3c;
+    border-left: 5px solid #388e3c;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 0 0 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}

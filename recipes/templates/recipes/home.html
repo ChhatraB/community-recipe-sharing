@@ -95,7 +95,13 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-
+        {% if messages %}
+            <div class="notification-list" role="status">
+                {% for message in messages %}
+                    <p class="notification">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
         <section aria-labelledby="categories-heading">
 
             <h2 id="categories-heading">

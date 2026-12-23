@@ -82,7 +82,13 @@
 
     <main id="main-content" tabindex="-1"
           class="recipe-detail">
-
+        {% if messages %}
+            <div class="notification-list" role="status">
+                {% for message in messages %}
+                    <p class="notification">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
         <a class="back-link" href="{% url 'home' %}">
             &larr; Back to all recipes
         </a>

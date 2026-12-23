@@ -172,6 +172,38 @@ class RecipeCRUDTests(TestCase):
             ).exists()
         )
 
+    def test_create_recipe_success_message(self):
+        response = self.client.post(
+            "/recipe/add/",
+            self.recipe_data,
+            follow=True
+        )
+        self.assertContains(
+            response,
+            "Recipe created successfully."
+        )
+
+    def test_edit_recipe_success_message(self):
+        response = self.client.post(
+            f"/recipe/{self.recipe.pk}/edit/",
+            self.recipe_data,
+            follow=True
+        )
+        self.assertContains(
+            response,
+            "Recipe updated successfully."
+        )
+
+    def test_delete_recipe_success_message(self):
+        response = self.client.post(
+            f"/recipe/{self.recipe.pk}/delete/",
+            follow=True
+        )
+        self.assertContains(
+            response,
+            "Recipe deleted successfully."
+        )
+
 
 class RecipeAuthenticationTests(TestCase):
 

@@ -1,6 +1,7 @@
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from .models import Recipe, Category
 from .forms import RecipeForm
 
@@ -36,6 +37,7 @@ def recipe_create(request):
             recipe = form.save(commit=False)
             recipe.author = request.user
             recipe.save()
+            messages.success(request, "Recipe created successfully.")
             return redirect('recipe_detail', pk=recipe.pk)
     else:
         form = RecipeForm()
@@ -56,6 +58,7 @@ def recipe_edit(request, pk):
 
         if form.is_valid():
             form.save()
+            messages.success(request, "Recipe updated successfully.")
             return redirect('recipe_detail', pk=recipe.pk)
     else:
         form = RecipeForm(instance=recipe)
@@ -76,6 +79,7 @@ def recipe_delete(request, pk):
 
     if request.method == 'POST':
         recipe.delete()
+        messages.success(request, "Recipe deleted successfully.")
         return redirect('home')
 
     context = {

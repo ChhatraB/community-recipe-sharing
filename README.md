@@ -102,6 +102,9 @@ The application is designed around the following principles:
 - Responsive layouts.
 - Accessible form controls.
 - Meaningful validation feedback.
+- Immediate success notifications following recipe creation, editing and deletion.
+- Responsive notification styling with semantic status markup.
+- Clear confirmation of successful database operations.
 - User control and confirmation before deletion.
 - Prevention of unauthorised actions.
 
@@ -249,7 +252,7 @@ Django migrations provide a structured approach to managing changes to the datab
 - Manual functional testing.
 - Automated regression testing.
 
-The final recorded local regression test run successfully completed all 33 automated tests with no reported failures.
+The final recorded local regression test run successfully completed all 36 automated tests with no reported failures.
 
 ---
 
@@ -392,16 +395,16 @@ Django creates a temporary test database, allowing tests to execute without modi
 
 ### 8.4 Final Regression Test Results
 
-The latest full local regression test run was completed on 22 December 2026.
+The latest full local regression test run was completed on 23 December 2026.
 
 | Metric | Result |
 | --- | --- |
-| Total automated tests | 33 |
-| Tests passed | 33 |
+| Total automated tests | 36 |
+| Tests passed | 36 |
 | Tests failed | 0 |
 | Test errors | 0 |
 | Success rate | 100% |
-| Execution time | 17.924 seconds |
+| Execution time | 13.790 seconds |
 | Django system check issues | 0 |
 
 ### 8.5 Production Testing and Validation
@@ -410,7 +413,7 @@ The deployed application was tested across functional, responsive, accessibility
 
 | Testing Area | Recorded Result |
 | --- | --- |
-| Automated regression testing | 33/33 passed |
+| Local automated regression testing | 36/36 passed |
 | Production functional testing | 25/25 passed |
 | Responsive design testing | 24/24 passed |
 | Google Chrome compatibility | 9/9 passed |
@@ -442,12 +445,13 @@ Detailed testing methods, results, corrective actions and limitations are availa
 | Production security audit | [Security Audit](SECURITY_AUDIT.md) |
 | UX, accessibility and screenshots | [UX Design](UX_DESIGN.md) |
 | Database architecture and ERD | [Database Design](DATABASE_DESIGN.md) |
+| User feedback and notifications | [User Feedback Testing](USER_FEEDBACK_TESTING.md) |
 
 Regression testing was performed throughout development to verify that existing functionality continued to operate following application changes.
 
 ### 8.7 Testing Limitations
 
-Although all 33 automated tests passed, this does not guarantee that the application is free from defects.
+Although all 36 automated tests passed, this does not guarantee that the application is free from defects.
 
 The following limitations are acknowledged:
 
@@ -727,7 +731,7 @@ Key recorded achievements include:
 
 - Successful deployment on Render.
 - Persistent PostgreSQL production database.
-- All 33 automated regression tests passed.
+- All 36 automated regression tests passed.
 - All 25 recorded production functional tests passed.
 - All 24 recorded responsive design checks passed.
 - Successful Chrome and Firefox compatibility checks.
