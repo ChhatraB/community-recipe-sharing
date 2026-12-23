@@ -182,7 +182,46 @@ The final assessment decision remains the responsibility of the assessor.
 - Mobile notification testing used an emulated viewport.
 - Screen-reader behaviour has not been independently tested.
 - Automated test success does not establish complete code coverage.
-- Production verification of the new notifications remains pending at the time of this report.
+- Production verification of all three CRUD success notifications was completed successfully on 23 December 2026. Testing was limited to the recorded production scenarios.
+
+### 10.1 Final Production Verification
+
+Production testing was completed on 23 December 2026 following the successful automatic Render deployment of Git commit `51e6643`.
+
+**Live website:** https://community-recipe-sharing.onrender.com/
+
+Testing was conducted using an authenticated recipeuser account and a temporary production test recipe.
+
+| ID | Production test scenario | Result |
+|---|---|---|
+| PU01 | Successful automatic Render deployment | PASS |
+| PU02 | Public homepage loads correctly | PASS |
+| PU03 | User authentication | PASS |
+| PU04 | Add New Recipe form opens | PASS |
+| PU05 | Temporary recipe created successfully | PASS |
+| PU06 | Creation success notification displayed | PASS |
+| PU07 | Creation notification disappears after refresh | PASS |
+| PU08 | Recipe title and cooking time updated | PASS |
+| PU09 | Update success notification displayed | PASS |
+| PU10 | Update notification disappears after refresh | PASS |
+| PU11 | Temporary recipe deletion completed | PASS |
+| PU12 | Deletion success notification displayed | PASS |
+| PU13 | Deletion notification disappears after refresh | PASS |
+| PU14 | Temporary recipe removed from listing | PASS |
+| PU15 | Original Fresh Fruit Salad recipe preserved | PASS |
+| PU16 | Original ingredients and instructions remain available | PASS |
+| PU17 | Successful logout | PASS |
+| PU18 | Public homepage and recipe listing remain accessible | PASS |
+
+**Production verification result: 18/18 recorded checks passed.**
+
+All three CRUD success notifications operated correctly in the deployed application.
+
+The temporary test recipe was removed, and the original demonstration recipe remained available.
+
+Results were verified through manual browser testing, developer confirmations and photographic evidence.
+
+These results supplement the 36 successful local automated regression tests and the previously documented production testing evidence.
 
 ## 11. Supporting Evidence
 
