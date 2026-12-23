@@ -1,18 +1,31 @@
-﻿# Community Recipe Sharing Platform
+﻿
+# Community Recipe Sharing Platform
 
 **Developer:** Chhatra Baral
 
 **Qualification:** Level 5 Diploma in Web Application Development
 
-**Unit 3:** Data Centric Development
-
-**Project:** Backend Development Milestone Project
+**Project:** Project 3 - Backend Development Milestone Project
 
 **Awarding Body:** Gateway Qualifications
 
 **GitHub Repository:** https://github.com/ChhatraB/community-recipe-sharing
 
-**Live Website:** Production deployment pending.
+**Live Website:** https://community-recipe-sharing.onrender.com/
+
+**Deployment Platform:** Render
+
+**Production Database:** PostgreSQL
+
+**Development Database:** SQLite
+
+**Project Status:** Developed, deployed and tested
+
+**Last Updated:** 23 December 2026
+
+---
+
+![Community Recipe Sharing Platform](docs/screenshots/01-homepage-desktop.png)
 
 ---
 
@@ -133,7 +146,16 @@ Django forms, model relationships, authentication and server-side ownership chec
 
 ## 5. Database Design and Architecture
 
-The application uses a relational database managed through Django's ORM. SQLite is used in the local development environment.
+
+The application uses a relational database managed through Django's Object-Relational Mapping (ORM).
+
+SQLite is used in the local development environment, while PostgreSQL provides persistent relational data storage in the Render production environment.
+
+This separation supports efficient local development and reliable production data management without requiring changes to the core application models.
+
+Production database persistence was verified following redeployment, with existing recipe information remaining available.
+
+The complete database schema, entity relationship diagram (ERD), relationship constraints and design rationale are documented in [Database Design and ERD](DATABASE_DESIGN.md).
 
 ### 5.1 Database Models
 
@@ -203,8 +225,12 @@ Django migrations provide a structured approach to managing changes to the datab
 
 ### 6.3 Database
 
+
 - SQLite: Relational database for local development.
+- PostgreSQL: Persistent relational database for production.
+- Django ORM: Database-independent query and model management.
 - Django Migrations: Database schema management.
+- Environment-based database configuration: Separation of development and production database settings.
 
 ### 6.4 Development Tools
 
@@ -282,18 +308,38 @@ The .gitignore file excludes sensitive and unnecessary local development files, 
 
 These measures reduce the risk of accidentally publishing sensitive information to GitHub.
 
+
 ### 7.6 Production Security
 
-Production deployment will require additional security verification, including:
+The application is successfully deployed on Render with production security controls enabled.
 
-- Disabling DEBUG mode.
-- Configuring permitted hosts.
-- Configuring trusted origins where required.
-- Protecting production environment variables.
-- Enabling HTTPS.
-- Running Django deployment security checks.
+| Security Control | Verified Configuration |
+| --- | --- |
+| DEBUG | False |
+| ALLOWED_HOSTS | Restricted production hostname |
+| SECRET_KEY | Environment variable |
+| DATABASE_URL | Environment variable |
+| HTTPS | Enabled |
+| HTTP to HTTPS redirection | HTTP 301 |
+| Secure session cookies | Enabled |
+| HttpOnly session cookies | Enabled |
+| SameSite cookie protection | Lax |
+| Secure CSRF cookies | Enabled |
+| HSTS | max-age=3600 |
+| X-Frame-Options | DENY |
+| X-Content-Type-Options | nosniff |
+| Referrer-Policy | same-origin |
+| Cross-Origin-Opener-Policy | same-origin |
 
-Production security verification remains pending until deployment.
+Production security verification was completed on 22 December 2026.
+
+The developer confirmed the replacement of production credentials and invalidation of the previous database password. All six subsequent production functionality checks passed.
+
+Targeted repository security checks, production response headers, authentication controls and cookie security were also reviewed.
+
+Full testing methods, results, security rationale and limitations are documented in the [Security Audit](SECURITY_AUDIT.md).
+
+These measures demonstrate security-conscious development within the tested scope. They do not constitute comprehensive penetration testing or guarantee the absence of vulnerabilities.
 
 ---
 
@@ -343,7 +389,10 @@ The automated testing suite can be executed using the following command:
 
 Django creates a temporary test database, allowing tests to execute without modifying the normal development database.
 
+
 ### 8.4 Final Regression Test Results
+
+The latest full local regression test run was completed on 22 December 2026.
 
 | Metric | Result |
 | --- | --- |
@@ -352,39 +401,66 @@ Django creates a temporary test database, allowing tests to execute without modi
 | Tests failed | 0 |
 | Test errors | 0 |
 | Success rate | 100% |
-| Execution time | 17.074 seconds |
+| Execution time | 17.924 seconds |
 | Django system check issues | 0 |
 
-The final recorded local regression test run completed successfully.
+### 8.5 Production Testing and Validation
 
-### 8.5 Testing Evidence
+The deployed application was tested across functional, responsive, accessibility and security scenarios.
 
-The following files provide recorded automated testing evidence:
+| Testing Area | Recorded Result |
+| --- | --- |
+| Automated regression testing | 33/33 passed |
+| Production functional testing | 25/25 passed |
+| Responsive design testing | 24/24 passed |
+| Google Chrome compatibility | 9/9 passed |
+| Mozilla Firefox compatibility | 9/9 passed |
+| Manual accessibility and keyboard testing | 9/9 passed |
+| Post-rotation production functionality | 6/6 passed |
+| PostgreSQL persistence after redeployment | Passed |
+| CSS validation | Zero errors; two warnings reviewed |
+| Python Flake8 validation | Zero violations, excluding generated migrations |
+| HTML validation | Alternative validator used; documented whitespace exception |
+| Production security verification | Passed within tested scope |
 
-- [Initial Automated Test Results](automated-test-results.txt)
-- [Regression Test Results](regression-test-results.txt)
-- [Final Regression Test Results](final-regression-test-results.txt)
+The recorded checks cover different testing methods and may overlap. They do not represent a measure of complete code coverage.
 
-### 8.6 Regression Testing
+### 8.6 Supporting Testing Evidence
 
-Regression testing was performed to verify that existing functionality continued to operate following application changes.
+Detailed testing methods, results, corrective actions and limitations are available in the following documents:
 
-The final recorded regression test run confirmed that all 33 automated tests completed successfully without reported failures.
+| Evidence | Documentation |
+| --- | --- |
+| Initial automated testing | [Automated Test Results](automated-test-results.txt) |
+| Regression testing | [Regression Test Results](regression-test-results.txt) |
+| Final regression evidence | [Final Regression Test Results](final-regression-test-results.txt) |
+| Security regression testing | [Security Regression Results](security-regression-test-results.txt) |
+| Production and cross-browser testing | [Production Testing](PRODUCTION_TESTING.md) |
+| HTML validation | [HTML Validation](HTML_VALIDATION.md) |
+| CSS validation | [CSS Validation](CSS_VALIDATION.md) |
+| Python code quality | [Python Validation](PYTHON_VALIDATION.md) |
+| Production security audit | [Security Audit](SECURITY_AUDIT.md) |
+| UX, accessibility and screenshots | [UX Design](UX_DESIGN.md) |
+| Database architecture and ERD | [Database Design](DATABASE_DESIGN.md) |
+
+Regression testing was performed throughout development to verify that existing functionality continued to operate following application changes.
 
 ### 8.7 Testing Limitations
 
-Although the automated test suite passed successfully, this does not guarantee that the application is free from all defects.
+Although all 33 automated tests passed, this does not guarantee that the application is free from defects.
 
-Further verification should include:
+The following limitations are acknowledged:
 
-- Production environment testing.
-- Cross-browser compatibility testing.
-- Comprehensive accessibility testing.
-- Responsive design verification.
-- Performance and scalability testing.
-- Production security checks.
+- Automated test success does not establish complete code coverage.
+- Cross-browser testing was limited to the documented browsers and scenarios.
+- Responsive testing used selected viewport sizes.
+- Accessibility testing does not establish full WCAG compliance.
+- HTML validation used an alternative validator because the W3C service was unavailable.
+- The alternative HTML validation results exclude a documented trailing-whitespace rule.
+- The security audit was targeted rather than a comprehensive penetration test.
+- Large-scale performance, load and scalability testing remain future improvements.
 
-These areas will be reviewed before final submission or identified as remaining limitations.
+These limitations demonstrate critical evaluation of the testing process and identify opportunities for continued improvement.
 
 ---
 
@@ -444,130 +520,313 @@ The application can be configured locally using the following steps.
 
 Categories and sample recipes can be added after the database has been configured.
 
+
 ### 9.3 Production Deployment
 
-Production deployment is currently pending.
+The Community Recipe Sharing Platform has been successfully deployed as a full-stack Django web application using Render.
 
-The application requires a hosting environment capable of running Python, Django and a persistent relational database.
+**Live Website:** https://community-recipe-sharing.onrender.com/
 
-GitHub Pages is not suitable for hosting the complete Django backend because it provides static website hosting.
+#### 9.3.1 Hosting Configuration
 
-Production deployment will include:
+| Configuration | Production Setting |
+| --- | --- |
+| Hosting platform | Render |
+| Service type | Python Web Service |
+| Source repository | ChhatraB/community-recipe-sharing |
+| Deployment branch | main |
+| Root directory | Repository root |
+| Python version | 3.13.2 |
+| Application server | Gunicorn |
+| Production database | PostgreSQL |
+| Auto-deployment | On Commit |
+| HTTPS | Enabled |
 
-- Configuration of production environment variables.
-- Production database configuration.
-- Static file management.
-- Database migrations.
-- Secure host configuration.
-- HTTPS verification.
-- Production security checks.
-- Live application testing.
+#### 9.3.2 Deployment Procedure
 
-The live website URL and verified deployment instructions will be added following successful deployment.
+The application was deployed using the following procedure:
+
+1. Create a PostgreSQL database on Render.
+2. Create a Python Web Service on Render.
+3. Connect the GitHub repository.
+4. Select the main branch.
+5. Configure the required production environment variables.
+6. Configure the build command.
+7. Configure the start command.
+8. Deploy the application.
+9. Verify database connectivity and static file delivery.
+10. Test the deployed application and its security configuration.
+
+#### 9.3.3 Build Command
+
+The following build command is configured on Render:
+
+```bash
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+```
+
+This command performs three operations:
+
+- Installs the application dependencies.
+- Collects static files for production use.
+- Applies database migrations.
+
+#### 9.3.4 Start Command
+
+The following start command is configured on Render:
+
+```bash
+gunicorn config.wsgi:application
+```
+
+Gunicorn provides the production WSGI application server for the Django application.
+
+#### 9.3.5 Production Environment Variables
+
+| Environment Variable | Purpose |
+| --- | --- |
+| SECRET_KEY | Django cryptographic signing |
+| DATABASE_URL | PostgreSQL database connection |
+| DEBUG | Set to False in production |
+| ALLOWED_HOSTS | Restricts permitted hostnames |
+| PYTHON_VERSION | Specifies Python 3.13.2 |
+| SECURE_SSL_REDIRECT | Enables HTTPS redirection |
+| SECURE_HSTS_SECONDS | Configures HSTS duration |
+
+Sensitive environment variable values are managed through the Render dashboard and are not included in the GitHub repository.
+
+#### 9.3.6 Continuous Deployment
+
+Render is configured to deploy automatically when changes are pushed to the main branch.
+
+This supports consistent deployment and allows verified application improvements to be published through Git and GitHub.
+
+#### 9.3.7 Production Verification
+
+The deployed application was tested to verify:
+
+- Public homepage accessibility.
+- Recipe browsing and detailed information.
+- User authentication and logout.
+- Recipe creation, editing and deletion.
+- Recipe ownership and authorisation restrictions.
+- Form validation.
+- Responsive design and browser compatibility.
+- Custom 404 error handling.
+- PostgreSQL data persistence following redeployment.
+- HTTPS redirection and production security controls.
+
+Supporting evidence is available in:
+
+- [Production Testing](PRODUCTION_TESTING.md)
+- [Security Audit](SECURITY_AUDIT.md)
+- [Database Design and ERD](DATABASE_DESIGN.md)
+- [HTML Validation](HTML_VALIDATION.md)
+- [UX Design and Website Screenshots](UX_DESIGN.md)
+
+#### 9.3.8 Hosting Limitations
+
+The application uses Render's free web service hosting.
+
+Periods of inactivity may cause the web service to spin down, resulting in a delay when the application is accessed again.
+
+This hosting limitation is acknowledged and should not be confused with an application functionality defect.
+
+Hosting availability and database retention should be monitored to ensure continued access during assessment.
+
+
 
 ### 9.4 Version Control Strategy
 
-Git and GitHub are used to maintain the project source code.
+Git and GitHub are used to maintain the project source code and document its development history.
 
-Meaningful commit messages will document subsequent improvements, documentation updates, testing activities and deployment changes.
+The project follows an incremental development approach, with descriptive commits recording application functionality, bug fixes, testing activities, security improvements and documentation updates.
 
-Sensitive information and unnecessary development files are excluded through the .gitignore configuration.
+The version control strategy includes:
+
+- Maintaining the main branch as the deployment branch.
+- Using descriptive and focused commit messages.
+- Reviewing changes before committing.
+- Checking for whitespace errors using git diff --check.
+- Performing regression testing following application changes.
+- Synchronising local development with the GitHub repository.
+- Supporting automatic production deployment through Render.
+- Excluding sensitive information, local databases and virtual environments through the .gitignore configuration.
+
+The GitHub commit history provides evidence of incremental development, testing, problem-solving and continuous improvement.
+
+**Repository:** https://github.com/ChhatraB/community-recipe-sharing
+
+**Commit History:** https://github.com/ChhatraB/community-recipe-sharing/commits/main/
 
 ---
+
 
 ## 10. Reflection and Evaluation
 
 ### 10.1 Learning Outcomes
 
-The development of the Community Recipe Sharing Platform provided practical experience in full-stack web application development using Python and Django.
+The development of the Community Recipe Sharing Platform provided practical experience in designing, developing, testing and deploying a full-stack web application using Python and Django.
 
-The project strengthened understanding of:
+Through this project, I developed my understanding of:
 
-- Relational database design.
-- Django models and database migrations.
-- CRUD functionality.
-- Server-side programming.
-- User authentication.
-- Authorisation and ownership restrictions.
-- Form validation.
-- Defensive application design.
-- Automated and manual testing.
+- Python programming and Django framework conventions.
+- Relational database design and entity relationships.
+- Django ORM and database migrations.
+- CRUD functionality and server-side programming.
+- User authentication and ownership-based authorisation.
+- Client-side and server-side form validation.
+- Responsive design and accessible user interfaces.
+- Automated, manual and regression testing.
 - Git and GitHub version control.
+- Cloud deployment using Render and PostgreSQL.
+- Production security and environment variable management.
+- Technical documentation and critical evaluation.
 
 ### 10.2 Development Challenges
 
-Important development challenges included establishing relationships between database models, implementing secure recipe ownership controls and ensuring that invalid information could not be submitted successfully.
+Several technical challenges were encountered throughout the development process.
 
-These challenges were addressed through Django's ORM, authentication framework, form validation and server-side ownership checks.
+| Challenge | Solution and Learning |
+| --- | --- |
+| Relational database architecture | Used Django models and foreign key relationships to establish structured data management. |
+| Recipe ownership and security | Implemented authentication and server-side authorisation checks. |
+| Invalid form submissions | Applied form validation and tested invalid and boundary-value inputs. |
+| Production database configuration | Configured PostgreSQL through environment-based database settings. |
+| Production security | Reviewed HTTPS, secure cookies, security headers and credential management. |
+| Python code quality | Used Flake8 to identify and correct coding style violations in manually developed Python files. |
+| HTML validation service outage | Used an alternative HTML validator and documented its configuration and limitations. |
+| Responsive design and accessibility | Conducted viewport, cross-browser and keyboard navigation testing. |
+| Regression prevention | Repeated automated tests following application improvements. |
 
-Automated testing and regression testing were used to evaluate application behaviour following development changes.
+These challenges reinforced the importance of systematic problem-solving, incremental development, evidence-based testing and maintainable application design.
 
-### 10.3 Project Evaluation
+### 10.3 Critical Project Evaluation
 
-The application provides a functional platform through which users can browse and manage shared recipe information.
+The completed application provides a functional platform through which users can discover, create, share and manage recipe information.
 
-The final recorded local regression test run achieved a 100% pass rate across 33 automated tests.
+The project achieves its principal objectives through relational database management, CRUD functionality, authentication, authorisation, responsive interfaces and production deployment.
 
-The combination of relational database architecture, CRUD operations, authentication, validation and automated testing demonstrates practical application of data-centric development principles.
+Key recorded achievements include:
 
-However, successful local testing does not establish complete production readiness. Deployment and further usability, accessibility and security verification remain necessary.
+- Successful deployment on Render.
+- Persistent PostgreSQL production database.
+- All 33 automated regression tests passed.
+- All 25 recorded production functional tests passed.
+- All 24 recorded responsive design checks passed.
+- Successful Chrome and Firefox compatibility checks.
+- Manual keyboard navigation and accessibility testing.
+- Documented HTML, CSS and Python validation.
+- Production security verification.
+- Comprehensive technical and user experience documentation.
+
+The project demonstrates the relationship between frontend presentation, backend processing and relational data management.
+
+However, the recorded testing does not establish complete code coverage, full accessibility compliance or immunity from security vulnerabilities.
+
+The application also depends on the availability and retention policies of its hosting provider.
+
+These limitations provide opportunities for continued improvement and demonstrate the importance of evaluating software beyond successful functional testing.
 
 ### 10.4 Future Enhancements
 
-Potential future improvements include:
+The following improvements could extend the application:
 
 - Recipe image uploads.
 - Advanced search and filtering.
 - Recipe ratings and reviews.
 - Personal favourite recipe collections.
-- User profile management.
-- Enhanced accessibility testing.
-- Continuous integration and automated testing workflows.
-- Improved database performance and scalability.
+- User registration and enhanced profile management.
+- Additional screen reader and accessibility testing.
+- Continuous integration and automated deployment checks.
+- Dependency vulnerability scanning.
+- Database backup and recovery procedures.
+- Performance and scalability testing.
+- Enhanced production monitoring.
 
-These enhancements are proposed future developments and are not claimed as completed functionality.
+These enhancements represent future development opportunities and are not claimed as completed functionality.
 
 ### 10.5 Conclusion
 
-The Community Recipe Sharing Platform demonstrates the integration of frontend presentation, backend application logic and relational database management.
+The Community Recipe Sharing Platform demonstrates the practical application of full-stack web development principles using Python, Django, HTML5, CSS3 and relational database technologies.
 
-The project provides practical value through community-based recipe sharing while incorporating authentication, data validation, ownership restrictions and documented testing.
+The project integrates responsive user interfaces, backend application logic, persistent data management, authentication, authorisation and validation within a deployed web application.
 
-It provides a foundation for further development and production deployment.
+Incremental development, systematic testing, security verification and comprehensive documentation support the maintainability and reliability of the application within its tested scope.
+
+The project has strengthened my understanding of the complete software development lifecycle, from initial planning and database design to implementation, testing, deployment and evaluation.
 
 ---
+
 
 ## 11. Credits and References
 
 ### 11.1 Developer
 
-Chhatra Baral
+**Developer:** Chhatra Baral
 
-Level 5 Diploma in Web Application Development
+**Qualification:** Level 5 Diploma in Web Application Development
 
-Unit 3: Data Centric Development
+**Project:** Project 3 - Backend Development Milestone Project
 
-Backend Development Milestone Project
+**Awarding Body:** Gateway Qualifications
 
-Gateway Qualifications
+### 11.2 Technical Documentation and Resources
 
-### 11.2 Technical Documentation
+The following technical documentation and resources are relevant to the development, deployment and validation of this application.
 
-- Django Documentation: https://docs.djangoproject.com/
-- Python Documentation: https://docs.python.org/3/
-- MDN Web Docs: https://developer.mozilla.org/
-- Git Documentation: https://git-scm.com/doc
-- GitHub Documentation: https://docs.github.com/
-- SQLite Documentation: https://www.sqlite.org/docs.html
+| Resource | Reference |
+| --- | --- |
+| Django | https://docs.djangoproject.com/ |
+| Python | https://docs.python.org/3/ |
+| MDN Web Docs | https://developer.mozilla.org/ |
+| Git | https://git-scm.com/doc |
+| GitHub | https://docs.github.com/ |
+| SQLite | https://www.sqlite.org/docs.html |
+| PostgreSQL | https://www.postgresql.org/docs/ |
+| Render | https://render.com/docs |
+| Gunicorn | https://docs.gunicorn.org/ |
+| Flake8 | https://flake8.pycqa.org/ |
+| HTML-Validate | https://html-validate.org/ |
+| W3C HTML Validator | https://validator.w3.org/ |
+| W3C CSS Validator | https://jigsaw.w3.org/css-validator/ |
+| Lighthouse | https://developer.chrome.com/docs/lighthouse/ |
 
-### 11.3 Development Assistance
+### 11.3 Development Assistance and AI Attribution
 
-ChatGPT was used to support development guidance, troubleshooting, testing and documentation preparation.
+ChatGPT was used as an AI-assisted development and learning resource throughout the project.
 
-The developer is responsible for reviewing, understanding, implementing and verifying the application and its documentation.
+This assistance included:
+
+- Project planning and technical guidance.
+- Code generation, explanation and troubleshooting.
+- Django implementation and database design guidance.
+- Testing strategies and test code preparation.
+- Code quality and validation guidance.
+- Deployment and security configuration guidance.
+- Technical documentation and README preparation.
+- Assessment evidence organisation and review.
+
+The developer participated in implementing, reviewing, testing and deploying the application.
+
+AI-generated suggestions and documentation were reviewed against the implemented application and recorded testing evidence.
+
+The developer remains responsible for understanding the submitted work, verifying its accuracy and complying with the training provider's academic integrity and AI usage policies.
 
 ### 11.4 Academic Context
 
-This application was developed as part of the Level 5 Diploma in Web Application Development, Unit 3: Data Centric Development.
+This application was developed as Project 3, the Backend Development Milestone Project, within the Gateway Qualifications Level 5 Diploma in Web Application Development.
+
+The project demonstrates practical application of relational database management, backend programming, frontend integration, CRUD functionality, authentication, authorisation, testing, security and cloud deployment.
 
 ---
+
+**Developed by:** Chhatra Baral
+
+**Project:** Community Recipe Sharing Platform
+
+**Repository:** https://github.com/ChhatraB/community-recipe-sharing
+
+**Live Application:** https://community-recipe-sharing.onrender.com/
+
+**Last Updated:** 23 December 2026
