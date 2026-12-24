@@ -24,6 +24,9 @@ The application is designed for:
 The principal user needs include:
 
 - Easy access to available recipes.
+- Efficient recipe discovery through search and filtering.
+- Ability to locate recipes using available ingredients.
+- Clear feedback and recovery options when no recipes match.
 - Clear recipe descriptions and cooking instructions.
 - Consistent and intuitive navigation.
 - Secure authentication.
@@ -62,6 +65,12 @@ design decisions and their rationale.
 | US08 | As a recipe owner, I want my recipes protected. | Prevent unauthorised modifications. |
 | US09 | As a mobile user, I want responsive layouts. | Access the platform across devices. |
 | US10 | As an administrator, I want to manage content. | Maintain organised platform data. |
+| US11 | As a visitor, I want to search by recipe name. | Locate a specific dish efficiently. |
+| US12 | As a visitor, I want to search by ingredients. | Find recipes using available ingredients. |
+| US13 | As a visitor, I want to filter by category. | Discover relevant meals. |
+| US14 | As a visitor, I want to combine search and filtering. | Narrow the recipe results. |
+| US15 | As a visitor, I want clear no-results feedback. | Recover from unsuccessful searches. |
+| US16 | As a keyboard or mobile user, I want accessible search controls. | Use recipe discovery independently. |
 
 ## 6. Information Architecture
 
@@ -85,11 +94,21 @@ flowchart TD
     I --> A
     D --> J[Logout]
     J --> A
+    A --> K[Search and Category Filters]
+    K --> L[Matching Recipe Results]
+    K --> M[No Matching Recipes]
+    L --> B
+    L --> K
+    M --> K
+    M --> A
 ```
 
 ### 6.2 Navigation Rationale
 
 - The homepage provides a central entry point.
+- Search and category filtering improve recipe discovery.
+- Result counts communicate the outcome of submitted searches.
+- Clear filters and recovery links restore the default listing.
 - Recipe details are accessible to visitors.
 - Authentication protects recipe creation.
 - Ownership controls protect editing and deletion.
@@ -116,6 +135,18 @@ Login → Own Recipe → Edit Recipe → Save Changes
 Login → Own Recipe → Delete Recipe → Review Confirmation
 → Confirm Deletion or Cancel
 
+### 7.5 Searching and Filtering Recipes
+
+Homepage - Explore Recipes - Enter Search Term
+Select Optional Category - Search Recipes
+Review Results - Open Recipe Details
+
+### 7.6 Recovering from an Unsuccessful Search
+
+Search Recipes > No Matching Recipes
+Revise Search Criteria or Clear Filters
+Browse Available Recipes
+
 These journeys document the implemented application
 structure and support evaluation of navigation,
 usability, security and user control.
@@ -137,6 +168,13 @@ implemented application layouts.
 |                                      |
 +--------------------------------------+
 |           Available Recipes          |
+|                                      |
+| Search Recipes     Category Filter   |
+| [Search term]      [All categories]  |
+|                                      |
+| [Search recipes]   [Clear filters]   |
+|                                      |
+|          Recipe Result Count         |
 |                                      |
 |  Recipe Card        Recipe Card      |
 |  Recipe Card        Recipe Card      |
@@ -288,6 +326,16 @@ successfully on 20 December 2026.
 Cross-browser testing was also completed using
 Microsoft Edge, Google Chrome and Mozilla Firefox.
 
+### 10.2 Responsive Search and Filtering
+
+The recipe discovery interface uses a responsive grid layout.
+
+Search and category controls appear alongside each other on larger screens and stack vertically on smaller screens.
+
+Action buttons adapt to narrow viewports, maintaining readability and convenient interaction.
+
+Local mobile testing at 375 x 812 pixels confirmed readable controls, usable buttons and no observed horizontal overflow.
+
 ## 11. Accessibility
 
 Accessibility considerations include:
@@ -328,6 +376,22 @@ These results represent the tested homepage at the
 time of assessment and do not establish complete
 WCAG compliance across the entire application.
 
+### 11.3 Search Interface Accessibility
+
+The search and filtering interface incorporates:
+
+- Explicit labels for search and category controls.
+- Semantic form elements and a search landmark.
+- Visible keyboard focus indicators.
+- Logical keyboard navigation order.
+- Descriptive search and clear-filter actions.
+- Retention of submitted search criteria.
+- Visible result counts and no-results recovery guidance.
+
+Local keyboard testing confirmed navigation through the search field, category selector, search button and clear-filter link.
+
+These checks support accessible interaction but do not establish complete WCAG compliance or screen reader compatibility.
+
 ## 12. UX Testing and Supporting Evidence
 
 The implemented user experience is supported by
@@ -342,9 +406,31 @@ Supporting documentation:
 - [Python validation](PYTHON_VALIDATION.md)
 - [CSS validation](CSS_VALIDATION.md)
 - [Database design](DATABASE_DESIGN.md)
+- [User feedback testing](USER_FEEDBACK_TESTING.md)
+- [Search and filtering testing](SEARCH_FILTER_TESTING.md)
 
 On 22 December 2026, all 33 automated regression
 tests passed following Python code quality improvements.
+
+### 12.1 Search and Filtering Testing
+
+The search enhancement was evaluated through the following recorded local testing activities.
+
+| Testing Activity | Result |
+| --- | --- |
+| Dedicated automated search tests | 12/12 passed |
+| Full automated regression suite | 48/48 passed |
+| Manual search and filtering checks | 10/10 passed |
+| Rendered HTML validation scenarios | 5/5 passed |
+| Configured Stylelint rules | 8/8 passed |
+
+The dedicated search tests are included within the 48 automated regression tests.
+
+HTML validation used an alternative validator with a documented trailing-whitespace rule exception.
+
+Production verification of the search enhancement remains pending.
+
+Detailed evidence is available in [Search and Filtering Testing](SEARCH_FILTER_TESTING.md).
 
 ## 13. Evaluation and Future Improvements
 
@@ -355,7 +441,9 @@ and confirmation of destructive actions.
 
 Potential future improvements include:
 
-- Recipe search and advanced filtering.
+- Advanced dietary preference filtering.
+- Recipe sorting and pagination.
+- Advanced ingredient matching.
 - Recipe images with descriptive alternative text.
 - Personal recipe favourites.
 - Additional screen reader testing.
@@ -397,7 +485,9 @@ user control.
 
 **Qualification:** Level 5 Diploma in Web Application Development
 
-**Documentation date:** 22 December 2026
+**Original documentation date:** 22 December 2026
+
+**Last updated:** 24 December 2026
 
 ---
 

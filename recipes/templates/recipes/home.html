@@ -145,6 +145,62 @@
                 our community members.
             </p>
 
+            <!-- Recipe search and category filtering -->
+            <form class="recipe-filter-form"
+                  method="get"
+                  action="{% url 'home' %}#latest-recipes"
+                  role="search"
+                  aria-label="Search and filter recipes">
+
+                <div class="filter-field">
+                    <label for="recipe-search">
+                        Search recipes
+                    </label>
+
+                    <input type="search"
+                           id="recipe-search"
+                           name="q"
+                           value="{{ search_query }}"
+                           placeholder="Search by name or ingredient">
+                </div>
+
+                <div class="filter-field">
+                    <label for="category-filter">
+                        Category
+                    </label>
+
+                    <select id="category-filter" name="category">
+                        <option value="">All categories</option>
+
+                        {% for category in categories %}
+                            <option value="{{ category.pk }}"
+                                {% if selected_category == category.pk|stringformat:"s" %}
+                                    selected
+                                {% endif %}>
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="filter-button">
+                        Search recipes
+                    </button>
+
+                    <a class="clear-filter-button"
+                       href="{% url 'home' %}#latest-recipes">
+                        Clear filters
+                    </a>
+                </div>
+
+            </form>
+
+            <p class="recipe-result-count">
+                {{ result_count }}
+                recipe{{ result_count|pluralize }} found.
+            </p>
+
             <div class="recipe-grid">
 
                 {% for recipe in recipes %}
@@ -195,24 +251,41 @@
 
                     <div class="empty-state">
 
-                        <h3>No recipes available yet.</h3>
+                        {% if search_query or selected_category %}
 
-                        <p>
-                            Be the first to share a delicious
-                            recipe with our community.
-                        </p>
+                            <h3>No matching recipes found.</h3>
 
-                        {% if user.is_authenticated %}
+                            <p>
+                                Try a different search term or
+                                select another category.
+                            </p>
 
-                            <a href="{% url 'recipe_create' %}">
-                                Add your first recipe
+                            <a href="{% url 'home' %}#latest-recipes">
+                                Clear filters and view all recipes
                             </a>
 
                         {% else %}
 
-                            <a href="{% url 'login' %}">
-                                Login to share a recipe
-                            </a>
+                            <h3>No recipes available yet.</h3>
+
+                            <p>
+                                Be the first to share a delicious
+                                recipe with our community.
+                            </p>
+
+                            {% if user.is_authenticated %}
+
+                                <a href="{% url 'recipe_create' %}">
+                                    Add your first recipe
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'login' %}">
+                                    Login to share a recipe
+                                </a>
+
+                            {% endif %}
 
                         {% endif %}
 

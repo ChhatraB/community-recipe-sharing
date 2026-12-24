@@ -430,3 +430,155 @@ class RecipeFormValidationTests(TestCase):
         form = self.form_class(data=self.valid_data)
         self.assertFalse(form.is_valid())
         self.assertIn("instructions", form.errors)
+
+
+class RecipeSearchTests(TestCase):
+    """Test public recipe search and category filtering."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = get_user_model().objects.create_user(
+            username="searchuser"
+        )
+
+        cls.breakfast = Category.objects.create(
+            name="Breakfast"
+        )
+
+        cls.dinner = Category.objects.create(
+            name="Dinner"
+        )
+
+        cls.toast = Recipe.objects.create(
+            author=cls.user,
+            category=cls.breakfast,
+            title="Quick Egg Toast",
+            description="A nutritious morning meal.",
+            ingredients="Bread, eggs and butter",
+            instructions="Toast bread and cook eggs.",
+            cooking_time=10,
+            servings=2
+        )
+
+        cls.curry = Recipe.objects.create(
+            author=cls.user,
+            category=cls.dinner,
+            title="Chickpea Curry",
+            description="A delicious spicy meal.",
+            ingredients="Chickpeas, tomatoes and salt",
+            instructions="Cook all ingredients together.",
+            cooking_time=30,
+            servings=4
+        )
+
+    def test_unfiltered_recipe_listing(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["result_count"], 2)
+        self.assertCountEqual(
+            response.context["recipes"],
+            [self.toast, self.curry]
+        )
+
+    def test_search_by_title(self):
+        response = self.client.get("/", {"q": "Toast"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            list(response.context["recipes"]),
+            [self.toast]
+        )
+
+    def test_case_insensitive_search(self):
+        response = self.client.get("/", {"q": "CHICKPEA"})
+        self.assertEqual(
+            list(response.context["recipes"]),
+            [self.curry]
+        )
+
+    def test_search_by_ingredients(self):
+        response = self.client.get("/", {"q": "salt"})
+        self.assertEqual(
+            list(response.context["recipes"]),
+            [self.curry]
+        )
+
+    def test_search_by_description(self):
+        response = self.client.get("/", {"q": "nutritious"})
+        self.assertEqual(
+            list(response.context["recipes"]),
+            [self.toast]
+        )
+
+    def test_category_filtering(self):
+        response = self.client.get(
+            "/", {"category": self.dinner.pk}
+        )
+        self.assertEqual(
+            list(response.context["recipes"]),
+            [self.curry]
+        )
+
+    def test_combined_search_and_category(self):
+        response = self.client.get(
+            "/",
+            {"q": "meal", "category": self.breakfast.pk}
+        )
+        self.assertEqual(
+            list(response.context["recipes"]),
+            [self.toast]
+        )
+
+    def test_no_matching_recipes(self):
+        response = self.client.get("/", {"q": "xyz123"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["result_count"], 0)
+        self.assertContains(
+            response, "No matching recipes found."
+        )
+
+    def test_invalid_category_handling(self):
+        for category in ("invalid", "-1", "999999"):
+            with self.subTest(category=category):
+                response = self.client.get(
+                    "/", {"category": category}
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    response.context["result_count"], 2
+                )
+                self.assertEqual(
+                    response.context["selected_category"], ""
+                )
+
+    def test_search_whitespace_handling(self):
+        response = self.client.get("/", {"q": "  toast  "})
+        self.assertEqual(
+            response.context["search_query"], "toast"
+        )
+        self.assertEqual(
+            list(response.context["recipes"]),
+            [self.toast]
+        )
+
+    def test_filter_values_retained(self):
+        response = self.client.get(
+            "/",
+            {"q": "curry", "category": self.dinner.pk}
+        )
+        self.assertEqual(
+            response.context["search_query"], "curry"
+        )
+        self.assertEqual(
+            response.context["selected_category"],
+            str(self.dinner.pk)
+        )
+
+    def test_clear_filters(self):
+        response = self.client.get(
+            "/", {"q": "", "category": ""}
+        )
+        self.assertEqual(response.context["result_count"], 2)
+        self.assertEqual(response.context["search_query"], "")
+        self.assertEqual(
+            response.context["selected_category"], ""
+        )

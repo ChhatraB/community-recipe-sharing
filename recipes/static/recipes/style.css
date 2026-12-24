@@ -1588,3 +1588,134 @@ footer p {
     line-height: 1.5;
     overflow-wrap: break-word;
 }
+
+
+/* ========================================
+   RECIPE SEARCH AND CATEGORY FILTERING
+   ======================================== */
+
+.recipe-filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 5px solid #e9a23b;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 24px 0 16px;
+    box-sizing: border-box;
+}
+
+.recipe-filter-form .filter-field {
+    min-width: 0;
+}
+
+.recipe-filter-form label {
+    display: block;
+    color: var(--forest);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.recipe-filter-form input,
+.recipe-filter-form select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid #84917e;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #29352a;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.recipe-filter-form .filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.recipe-filter-form .filter-button,
+.recipe-filter-form .clear-filter-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 2px solid var(--forest);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.recipe-filter-form .filter-button {
+    background: var(--forest);
+    color: #ffffff;
+}
+
+.recipe-filter-form .filter-button:hover {
+    background: #294721;
+}
+
+.recipe-filter-form .clear-filter-button {
+    background: #ffffff;
+    color: var(--forest);
+}
+
+.recipe-filter-form .clear-filter-button:hover {
+    background: #edf3e9;
+}
+
+.recipe-filter-form input:focus,
+.recipe-filter-form select:focus,
+.recipe-filter-form button:focus-visible,
+.recipe-filter-form a:focus-visible {
+    outline: 3px solid #456b30;
+    outline-offset: 3px;
+}
+
+.recipe-result-count {
+    color: var(--forest);
+    font-weight: 600;
+    margin: 16px 0 24px;
+}
+
+.recipe-grid .empty-state {
+    grid-column: 1 / -1;
+}
+
+/* Responsive search and filter controls */
+
+@media (max-width: 768px) {
+    .recipe-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .recipe-filter-form {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .recipe-filter-form .filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .recipe-filter-form .filter-button,
+    .recipe-filter-form .clear-filter-button {
+        width: 100%;
+    }
+}
+
+/* END OF RECIPE SEARCH AND FILTER STYLING */

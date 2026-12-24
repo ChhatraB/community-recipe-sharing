@@ -4,19 +4,45 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db.models import Q
 from .models import Recipe, Category
 from .forms import RecipeForm
 
 
 def home(request):
-    """Display available recipes and categories to all visitors."""
+    """Display recipes with optional search and category filtering."""
 
-    recipes = Recipe.objects.all()
+    recipes = Recipe.objects.select_related('category', 'author')
     categories = Category.objects.all()
+
+    search_query = request.GET.get('q', '').strip()
+    selected_category = request.GET.get('category', '').strip()
+
+    # Search across relevant recipe content.
+    if search_query:
+        recipes = recipes.filter(
+            Q(title__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(ingredients__icontains=search_query)
+        )
+
+    # Validate the category before applying the database filter.
+    if selected_category:
+        valid_categories = {
+            str(category.pk) for category in categories
+        }
+
+        if selected_category in valid_categories:
+            recipes = recipes.filter(category_id=selected_category)
+        else:
+            selected_category = ''
 
     context = {
         'recipes': recipes,
         'categories': categories,
+        'search_query': search_query,
+        'selected_category': selected_category,
+        'result_count': recipes.count(),
     }
 
     return render(request, 'recipes/home.html', context)

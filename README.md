@@ -1,4 +1,4 @@
-﻿
+
 # Community Recipe Sharing Platform
 
 **Developer:** Chhatra Baral
@@ -21,7 +21,7 @@
 
 **Project Status:** Developed, deployed and tested
 
-**Last Updated:** 23 December 2026
+**Last Updated:** 24 December 2026
 
 ---
 
@@ -50,6 +50,9 @@ The platform transforms individual cooking knowledge into an organised and acces
 ### 2.2 Value to Users
 
 - Discover recipes contributed by other community members.
+- Search recipes by title, description and ingredients.
+- Filter recipes by category and combine search criteria.
+- Receive clear results feedback and recovery instructions.
 - Access ingredients and cooking instructions.
 - View cooking times and serving information.
 - Create and share personal recipes.
@@ -91,6 +94,12 @@ The platform is designed for:
 | US08 | As a recipe owner, I want my recipes protected from unauthorised modification. |
 | US09 | As a mobile user, I want a responsive interface so that I can access recipes on different devices. |
 | US10 | As a site administrator, I want to manage application data so that I can maintain the platform. |
+| US11 | As a visitor, I want to search for recipes by name so that I can locate a specific dish. |
+| US12 | As a visitor, I want to search by ingredients so that I can find recipes using available ingredients. |
+| US13 | As a visitor, I want to filter recipes by category so that I can discover relevant meals. |
+| US14 | As a visitor, I want to combine search and category filtering so that I can narrow my results. |
+| US15 | As a visitor, I want clear feedback when no recipes match so that I can recover easily. |
+| US16 | As a keyboard or mobile user, I want accessible search controls so that I can use the discovery functionality independently. |
 
 ### 3.3 UX Design Objectives
 
@@ -101,6 +110,11 @@ The application is designed around the following principles:
 - Readable typography.
 - Responsive layouts.
 - Accessible form controls.
+- Clearly labelled search and category filtering controls.
+- Visible keyboard focus indicators.
+- Dynamic recipe result counts.
+- Retention of submitted search and category selections.
+- Meaningful no-results feedback and recovery options.
 - Meaningful validation feedback.
 - Immediate success notifications following recipe creation, editing and deletion.
 - Responsive notification styling with semantic status markup.
@@ -119,7 +133,7 @@ The application implements complete Create, Read, Update and Delete (CRUD) funct
 | Operation | Functionality | Access Control |
 | --- | --- | --- |
 | Create | Add new recipes to the database | Authenticated users |
-| Read | Browse recipes and view recipe details | All users |
+| Read | Browse, search, filter and view recipe details | All users |
 | Update | Edit existing recipes | Recipe owner only |
 | Delete | Remove recipes after confirmation | Recipe owner only |
 
@@ -132,6 +146,22 @@ Server-side validation prevents invalid submissions.
 ### 4.2 Read
 
 Users can browse recipes and access individual recipe detail pages. Recipe information is retrieved dynamically from the relational database.
+
+The recipe discovery interface supports case-insensitive searching across recipe titles, descriptions and ingredients.
+
+Users can filter recipes by category or combine category filtering with a search term.
+
+Django ORM queries and Q objects provide server-side search functionality. Related category and author information is retrieved using select_related.
+
+The interface retains submitted search criteria, displays the number of matching recipes and provides clear recovery options when no results are found.
+
+Invalid category identifiers are safely ignored, and leading and trailing whitespace is removed from search terms.
+
+The search interface uses HTTP GET parameters, allowing filtered results to be revisited or bookmarked.
+
+Detailed implementation and testing evidence is available in [Search and Filtering Testing](SEARCH_FILTER_TESTING.md).
+
+Local implementation and testing are complete. Production verification of this enhancement is pending.
 
 ### 4.3 Update
 
@@ -252,7 +282,7 @@ Django migrations provide a structured approach to managing changes to the datab
 - Manual functional testing.
 - Automated regression testing.
 
-The final recorded local regression test run successfully completed all 36 automated tests with no reported failures.
+The final recorded local regression test run successfully completed all 48 automated tests with no reported failures.
 
 ---
 
@@ -295,6 +325,8 @@ The application incorporates defensive design principles through:
 - Server-side ownership verification.
 - Meaningful validation feedback.
 - Handling of non-existent recipe records.
+- Validation of category identifiers before database filtering.
+- Graceful handling of unsuccessful recipe searches.
 - A custom 404 error page.
 
 ### 7.5 Environment Variables and Sensitive Information
@@ -399,12 +431,12 @@ The latest full local regression test run was completed on 23 December 2026.
 
 | Metric | Result |
 | --- | --- |
-| Total automated tests | 36 |
-| Tests passed | 36 |
+| Total automated tests | 48 |
+| Tests passed | 48 |
 | Tests failed | 0 |
 | Test errors | 0 |
 | Success rate | 100% |
-| Execution time | 13.790 seconds |
+| Execution time | 13.789 seconds |
 | Django system check issues | 0 |
 
 ### 8.5 Production Testing and Validation
@@ -413,7 +445,13 @@ The deployed application was tested across functional, responsive, accessibility
 
 | Testing Area | Recorded Result |
 | --- | --- |
-| Local automated regression testing | 36/36 passed |
+| Local automated regression testing | 48/48 passed |
+| Dedicated automated search testing | 12/12 passed |
+| Manual search and filtering testing | 10/10 passed |
+| Rendered search HTML validation | 5/5 passed |
+| Alternative CSS validation | Eight configured Stylelint rules passed |
+| Production CRUD notification testing | 18/18 passed |
+| Production search and filtering testing | Pending deployment verification |
 | Production functional testing | 25/25 passed |
 | Responsive design testing | 24/24 passed |
 | Google Chrome compatibility | 9/9 passed |
@@ -446,12 +484,13 @@ Detailed testing methods, results, corrective actions and limitations are availa
 | UX, accessibility and screenshots | [UX Design](UX_DESIGN.md) |
 | Database architecture and ERD | [Database Design](DATABASE_DESIGN.md) |
 | User feedback and notifications | [User Feedback Testing](USER_FEEDBACK_TESTING.md) |
+| Search and filtering implementation | [Search and Filtering Testing](SEARCH_FILTER_TESTING.md) |
 
 Regression testing was performed throughout development to verify that existing functionality continued to operate following application changes.
 
 ### 8.7 Testing Limitations
 
-Although all 36 automated tests passed, this does not guarantee that the application is free from defects.
+Although all 48 automated tests passed, this does not guarantee that the application is free from defects.
 
 The following limitations are acknowledged:
 
@@ -461,6 +500,9 @@ The following limitations are acknowledged:
 - Accessibility testing does not establish full WCAG compliance.
 - HTML validation used an alternative validator because the W3C service was unavailable.
 - The alternative HTML validation results exclude a documented trailing-whitespace rule.
+- Alternative CSS validation of the search enhancement uses eight selected Stylelint rules.
+- The precise cause of an earlier local session warning remains unconfirmed, although fresh-session authentication checks passed.
+- Production verification of the search enhancement remains pending.
 - The security audit was targeted rather than a comprehensive penetration test.
 - Large-scale performance, load and scalability testing remain future improvements.
 
@@ -693,6 +735,8 @@ Through this project, I developed my understanding of:
 - Python programming and Django framework conventions.
 - Relational database design and entity relationships.
 - Django ORM and database migrations.
+- Case-insensitive database searching using Django Q objects.
+- Combined query filtering and defensive category validation.
 - CRUD functionality and server-side programming.
 - User authentication and ownership-based authorisation.
 - Client-side and server-side form validation.
@@ -718,6 +762,8 @@ Several technical challenges were encountered throughout the development process
 | HTML validation service outage | Used an alternative HTML validator and documented its configuration and limitations. |
 | Responsive design and accessibility | Conducted viewport, cross-browser and keyboard navigation testing. |
 | Regression prevention | Repeated automated tests following application improvements. |
+| Recipe discovery | Implemented case-insensitive searching, category filtering, result counts and recovery options. |
+| Search reliability | Added 12 dedicated automated tests covering normal, combined, empty and invalid search scenarios. |
 
 These challenges reinforced the importance of systematic problem-solving, incremental development, evidence-based testing and maintainable application design.
 
@@ -731,7 +777,11 @@ Key recorded achievements include:
 
 - Successful deployment on Render.
 - Persistent PostgreSQL production database.
-- All 36 automated regression tests passed.
+- All 48 automated regression tests passed.
+- All 12 dedicated search and filtering tests passed.
+- All 10 manual search and filtering checks passed locally.
+- All five rendered search HTML validation scenarios passed under the configured alternative validator.
+- All eight configured Stylelint rules passed.
 - All 25 recorded production functional tests passed.
 - All 24 recorded responsive design checks passed.
 - Successful Chrome and Firefox compatibility checks.
@@ -753,7 +803,8 @@ These limitations provide opportunities for continued improvement and demonstrat
 The following improvements could extend the application:
 
 - Recipe image uploads.
-- Advanced search and filtering.
+- Advanced dietary preference filtering.
+- Recipe sorting and pagination for larger datasets.
 - Recipe ratings and reviews.
 - Personal favourite recipe collections.
 - User registration and enhanced profile management.
@@ -808,6 +859,7 @@ The following technical documentation and resources are relevant to the developm
 | Gunicorn | https://docs.gunicorn.org/ |
 | Flake8 | https://flake8.pycqa.org/ |
 | HTML-Validate | https://html-validate.org/ |
+| Stylelint | https://stylelint.io/ |
 | W3C HTML Validator | https://validator.w3.org/ |
 | W3C CSS Validator | https://jigsaw.w3.org/css-validator/ |
 | Lighthouse | https://developer.chrome.com/docs/lighthouse/ |
@@ -849,4 +901,4 @@ The project demonstrates practical application of relational database management
 
 **Live Application:** https://community-recipe-sharing.onrender.com/
 
-**Last Updated:** 23 December 2026
+**Last Updated:** 24 December 2026
