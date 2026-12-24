@@ -452,6 +452,7 @@ The deployed application was tested across functional, responsive, accessibility
 | Alternative CSS validation | Eight configured Stylelint rules passed |
 | Production CRUD notification testing | 18/18 passed |
 | Production search and filtering testing | 10/10 passed |
+| Production assessor account verification | 12/12 passed |
 | Production functional testing | 25/25 passed |
 | Responsive design testing | 24/24 passed |
 | Google Chrome compatibility | 9/9 passed |
@@ -487,6 +488,16 @@ Detailed testing methods, results, corrective actions and limitations are availa
 | Search and filtering implementation | [Search and Filtering Testing](SEARCH_FILTER_TESTING.md) |
 
 Regression testing was performed throughout development to verify that existing functionality continued to operate following application changes.
+
+### 8.6.1 Assessor Access and Verification
+
+A dedicated non-administrator account has been prepared for assessment purposes. Authentication, CRUD functionality, ownership controls, deletion confirmation, error recovery and logout were successfully tested on the live application on 24 December 2026.
+
+All 12 documented assessor verification checks passed. The temporary test recipe was removed and existing production data was preserved.
+
+Detailed evidence is available in [Production Testing - Section 15](PRODUCTION_TESTING.md#15-production-assessor-account-verification).
+
+Account credentials will be provided privately through an appropriate assessment submission channel and are not published in this repository.
 
 ### 8.7 Testing Limitations
 
@@ -781,6 +792,7 @@ Key recorded achievements include:
 - All 12 dedicated search and filtering tests passed.
 - All 10 manual search and filtering checks passed locally.
 - All 10 production search and filtering verification stages passed on 24 December 2026.
+- All 12 documented production assessor account verification checks passed on 24 December 2026.
 - All five rendered search HTML validation scenarios passed under the configured alternative validator.
 - All eight configured Stylelint rules passed.
 - All 25 recorded production functional tests passed.
