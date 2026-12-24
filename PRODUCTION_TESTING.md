@@ -614,3 +614,99 @@ However, successful manual and automated accessibility checks do not establish c
 Further verification using screen readers, formal colour contrast measurement and additional assistive technologies would provide broader evidence of accessibility.
 
 **Overall documented manual accessibility testing result: PASS**
+
+
+---
+
+## 15. Production Assessor Account Verification
+
+### 15.1 Testing Objective
+
+A dedicated assessor account was tested on 24 December 2026
+to verify that the assessor can interact with the deployed
+application and evaluate its core functionality.
+
+Testing was conducted on the live Render deployment using
+the production PostgreSQL database.
+
+### 15.2 Assessor Access
+
+A dedicated account with the username `assessor` was
+prepared for assessment purposes.
+
+Account credentials are not published in the repository
+or project documentation.
+
+Credentials should be provided privately through an
+appropriate assessment submission channel.
+
+### 15.3 Production Testing Results
+
+| Test ID | Testing Scenario | Observed Result | Status |
+| --- | --- | --- | --- |
+| AV01 | Authenticated access | Assessor account displayed in the navigation | PASS |
+| AV02 | Recipe retrieval | Assessor test recipe displayed successfully | PASS |
+| AV03 | Recipe update | Updated recipe title displayed successfully | PASS |
+| AV04 | Ownership controls | Edit and Delete controls displayed for the assessor's own recipe | PASS |
+| AV05 | Deletion confirmation | Correct recipe details and permanent deletion warning displayed | PASS |
+| AV06 | Recipe deletion | Temporary assessor test recipe removed | PASS |
+| AV07 | User feedback | Recipe deleted successfully notification displayed | PASS |
+| AV08 | Existing data preservation | Fresh Fruit Salad remained available | PASS |
+| AV09 | Deleted recipe recovery | Deleted recipe URL displayed the custom 404 page | PASS |
+| AV10 | Recovery navigation | Explore Recipes returned to the recipe listing | PASS |
+| AV11 | Logout | Public homepage displayed with Login navigation | PASS |
+| AV12 | Public recipe browsing | Existing recipe remained visible after logout | PASS |
+
+### 15.4 Production Data Preservation
+
+The temporary assessor test recipe was used exclusively
+for functional verification.
+
+Following testing, the temporary recipe was deleted.
+
+The existing Fresh Fruit Salad recipe remained available
+and was not modified or deleted during this verification.
+
+The assessor account remains available for assessment.
+
+### 15.5 Testing Summary
+
+- Testing date: 24 December 2026
+- Environment: Live Render production deployment
+- Database: PostgreSQL
+- Documented verification scenarios: 12
+- Passed: 12
+- Failed: 0
+- Pass rate: 100%
+
+### 15.6 Assessment Relevance
+
+This verification provides additional evidence of:
+
+- Authentication and authenticated user interaction.
+- Database-backed recipe management.
+- Recipe ownership controls.
+- Update and deletion functionality.
+- Immediate user feedback.
+- Confirmation of destructive actions.
+- Custom error handling and recovery navigation.
+- Preservation of existing production data.
+- Practical assessor access to the deployed application.
+
+### 15.7 Critical Evaluation
+
+The documented results demonstrate successful operation
+of the inspected assessor account workflows in production.
+
+The temporary test recipe was removed following testing,
+leaving the existing production recipe available.
+
+These checks complement the automated regression tests,
+security audit and previously documented production testing.
+
+The results are limited to the inspected scenarios and
+do not constitute an exhaustive security or accessibility
+assessment. The HTTP status code of the deleted recipe
+was not independently measured during this verification.
+
+**Overall documented assessor account verification result: PASS**
