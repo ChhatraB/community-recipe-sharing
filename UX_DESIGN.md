@@ -428,7 +428,7 @@ The dedicated search tests are included within the 48 automated regression tests
 
 HTML validation used an alternative validator with a documented trailing-whitespace rule exception.
 
-Production verification of the search enhancement remains pending.
+Production verification of the search enhancement was successfully completed on 24 December 2026, with all 10 planned verification stages passed. The live application was also tested at an emulated mobile viewport of 375 x 812 pixels.
 
 Detailed evidence is available in [Search and Filtering Testing](SEARCH_FILTER_TESTING.md).
 
