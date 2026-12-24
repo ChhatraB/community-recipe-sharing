@@ -697,15 +697,30 @@ Supporting evidence is available in:
 - [HTML Validation](HTML_VALIDATION.md)
 - [UX Design and Website Screenshots](UX_DESIGN.md)
 
-#### 9.3.8 Hosting Limitations
+#### 9.3.8 Hosting Configuration and Limitations
 
-The application uses Render's free web service hosting.
+The application uses Render's free Python web service hosting and a paid PostgreSQL database instance.
 
-Periods of inactivity may cause the web service to spin down, resulting in a delay when the application is accessed again.
+On 24 December 2026, the production PostgreSQL database was upgraded from the free tier to a paid compute plan to remove the free-tier 30-day database expiry restriction and support continued availability during assessment.
 
-This hosting limitation is acknowledged and should not be confused with an application functionality defect.
+| Database Configuration | Production Setting |
+| --- | --- |
+| Database provider | Render PostgreSQL |
+| Compute plan | Paid |
+| CPU | 0.1 CPU |
+| Memory | 256 MB RAM |
+| Storage | 1 GB |
+| Region | Frankfurt (EU Central) |
+| Monthly compute cost | $6 USD |
+| Post-upgrade verification | Passed |
 
-Hosting availability and database retention should be monitored to ensure continued access during assessment.
+Following the upgrade, the public homepage, existing recipe data, recipe details, search and filtering interface, administrator access, assessor access and recipe creation form access were successfully verified.
+
+Periods of inactivity may still cause the free web service to spin down, resulting in a delay when the application is accessed again.
+
+This hosting limitation should not be confused with an application functionality defect.
+
+Continued database availability remains dependent on active billing and the hosting provider's service availability. Hosting costs and availability will be reviewed throughout the assessment period.
 
 
 

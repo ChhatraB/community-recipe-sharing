@@ -710,3 +710,61 @@ assessment. The HTTP status code of the deleted recipe
 was not independently measured during this verification.
 
 **Overall documented assessor account verification result: PASS**
+
+## 16. PostgreSQL Upgrade and Post-Upgrade Verification
+
+### 16.1 Purpose
+
+On 24 December 2026, the production PostgreSQL database was upgraded from Render's free tier to a paid compute plan to remove the free-tier database expiry restriction and support continued availability during assessment.
+
+### 16.2 Database Configuration
+
+| Configuration | Setting |
+| --- | --- |
+| Database name | community-recipe-db |
+| Provider | Render PostgreSQL |
+| Compute plan | Paid |
+| CPU | 0.1 CPU |
+| Memory | 256 MB RAM |
+| Storage | 1 GB |
+| Region | Frankfurt (EU Central) |
+| Monthly compute cost | $6 USD |
+| Database status | Available |
+
+### 16.3 Post-Upgrade Testing
+
+The following manual verification checks were completed against the live production application after the database upgrade.
+
+| Test ID | Verification | Result |
+| --- | --- | --- |
+| DBU01 | Confirm PostgreSQL database availability | PASS |
+| DBU02 | Confirm existing recipe data is preserved | PASS |
+| DBU03 | Verify public homepage loads correctly | PASS |
+| DBU04 | Verify recipe details, ingredients and instructions | PASS |
+| DBU05 | Verify search and category filtering interface is displayed | PASS |
+| DBU06 | Verify administrator account access | PASS |
+| DBU07 | Verify assessor account access | PASS |
+| DBU08 | Verify authenticated recipe creation form access | PASS |
+
+### 16.4 Testing Summary
+
+- Testing date: 24 December 2026.
+- Environment: Live Render production application.
+- Total verification checks: 8.
+- Passed: 8.
+- Failed: 0.
+- Success rate: 100%.
+
+### 16.5 Evaluation and Limitations
+
+The database upgrade was completed successfully. Existing recipe data remained accessible, and both administrator and assessor accounts continued to function.
+
+No application source code or database schema changes were required for the hosting upgrade.
+
+These checks demonstrate database connectivity, data preservation and continued application access. They do not represent a complete new CRUD regression test.
+
+The Python web service remains on Render's free hosting tier and may experience startup delays following inactivity.
+
+Continued database availability remains dependent on active billing and provider availability.
+
+**Overall post-upgrade production verification result: PASS.**
