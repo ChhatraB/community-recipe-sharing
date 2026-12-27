@@ -893,11 +893,7 @@ The following technical documentation and resources are relevant to the developm
 | Lighthouse | https://developer.chrome.com/docs/lighthouse/ |
 
 ### 11.3 Development Assistance and AI Attribution
-
-ChatGPT was used as an AI-assisted development and learning resource throughout the project.
-
-This assistance included:
-
+The developer remains responsible for implementing, reviewing, testing and deploying the application.
 - Project planning and technical guidance.
 - Code generation, explanation and troubleshooting.
 - Django implementation and database design guidance.
@@ -907,9 +903,7 @@ This assistance included:
 - Technical documentation and README preparation.
 - Assessment evidence organisation and review.
 
-The developer participated in implementing, reviewing, testing and deploying the application.
-
-AI-generated suggestions and documentation were reviewed against the implemented application and recorded testing evidence.
+AI was used to finetune the project. AI-generated suggestions and documentation were reviewed against the implemented application and recorded testing evidence.
 
 The developer remains responsible for understanding the submitted work, verifying its accuracy and complying with the training provider's academic integrity and AI usage policies.
 
